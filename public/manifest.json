@@ -1,0 +1,16 @@
+{
+  "name": "Infinico Software",
+  "short_name": "Infinico",
+  "description": "Software engineered for speed.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}

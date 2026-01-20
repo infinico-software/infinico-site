@@ -1,36 +1,187 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Infinico Software
 
-## Getting Started
+**Software engineered for speed.** Official website and portfolio for Infinico Software.
 
-First, run the development server:
+🌐 **Live:** [infinicosoftware.com](https://infinicosoftware.com)
+
+---
+
+## Quick Start
 
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build for production
+npm run build
+
+# Start production server
+npm run start
+
+# Lint code
+npm run lint
+
+# Format code
+npm run format
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Stack
 
-## Learn More
+- **Framework:** Next.js 16 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS 4
+- **Font:** Manrope (variable, 200-800 weights)
+- **Hosting:** Vercel (optimized for edge/caching)
+- **i18n:** English (primary) + Spanish
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/
+│   ├── (marketing)/[locale]/     # Localized pages (en/es)
+│   │   ├── page.tsx              # Home
+│   │   ├── work/page.tsx         # Work/Cases
+│   │   ├── about/page.tsx        # About
+│   │   ├── contact/page.tsx      # Contact
+│   │   ├── martin/page.tsx       # Martin profile (localized)
+│   │   └── felipe/page.tsx       # Felipe profile (localized)
+│   ├── martin/page.tsx           # Martin profile (root)
+│   ├── felipe/page.tsx           # Felipe profile (root)
+│   ├── qr/[slug]/route.ts        # QR redirect handler (302)
+│   ├── api/vcard/[person]/       # vCard download API
+│   ├── sitemap.ts                # Dynamic sitemap
+│   ├── robots.ts                 # Robots.txt config
+│   └── not-found.tsx             # 404 page
+├── components/
+│   ├── sections/                 # Page sections
+│   ├── Header.tsx
+│   ├── Footer.tsx
+│   ├── CaseCard.tsx
+│   ├── CTAButton.tsx
+│   ├── LanguageSwitch.tsx
+│   └── ProfileLinkTree.tsx       # Premium linktree component
+├── config/
+│   └── runtime.ts                # SINGLE SOURCE OF TRUTH for config
+└── lib/
+    └── i18n.ts                   # Translations & locale utilities
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Configuration
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All configurable data lives in **`src/config/runtime.ts`**:
+
+### Team Profiles
+
+```typescript
+PROFILES.martin = {
+  whatsapp: "59899000000", // Update with real number
+  wechatId: "MARTIN_WECHAT_ID", // Update with real ID
+  calendarUrl: "https://cal.com/martin-infinico",
+  // ...
+};
+```
+
+### Projects/Cases
+
+```typescript
+PROJECTS = [
+  {
+    slug: "nexo",
+    title: "Nexo",
+    url: "https://nexo.infinicosoftware.com",
+    // ...
+  },
+];
+```
+
+### QR Redirects
+
+- `/qr/martin` → `/martin` (302)
+- `/qr/felipe` → `/felipe` (302)
+- `/qr/[unknown]` → `/en/contact` (302)
+
+---
+
+## Performance Decisions
+
+### 🚀 What we did for speed:
+
+1. **Minimal JavaScript**
+   - No heavy animation libraries
+   - CSS animations with `prefers-reduced-motion` support
+   - React 19 with compiler optimization
+
+2. **Font Optimization**
+   - Manrope via `next/font` (preloaded, subset)
+   - `display: swap` for fast text rendering
+
+3. **Zero Client-Side Routing Overhead**
+   - Static generation for all marketing pages
+   - Server Components by default
+
+4. **Image Strategy**
+   - Ready for Next/Image with AVIF/WebP
+   - No images on initial load (text-focused design)
+
+5. **CSS Performance**
+   - Tailwind CSS 4 (smaller output)
+   - No external stylesheets
+   - Minimal custom CSS
+
+6. **Caching Strategy**
+   - Static pages cached at edge (Vercel)
+   - API routes with appropriate Cache-Control headers
+
+7. **Bundle Size**
+   - Only `"use client"` where strictly needed
+   - No framer-motion (pure CSS animations)
+
+### Target Metrics:
+
+- **Lighthouse Mobile:** 95+
+- **LCP:** < 1.5s
+- **FID:** < 100ms
+- **CLS:** 0
+
+---
+
+## i18n (Internationalization)
+
+Routes are structured as `/[locale]/...`:
+
+- `/en` - English (default)
+- `/es` - Spanish
+
+To add a new language:
+
+1. Add locale to `LOCALES` in `src/config/runtime.ts`
+2. Add translations in `src/lib/i18n.ts`
+
+---
+
+## Deploy
+
+```bash
+# Build and deploy to Vercel
+vercel --prod
+```
+
+Or connect the GitHub repo to Vercel for automatic deployments.
+
+---
+
+## License
+
+Private - Infinico Software © 2026
