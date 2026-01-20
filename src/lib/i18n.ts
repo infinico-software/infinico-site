@@ -18,7 +18,7 @@ export const translations = {
     hero: {
       title: "Software engineered for speed.",
       subtitle:
-        "We build products and platforms that feel instant—because performance is a feature.",
+        "We design and build products that respond instantly—because exceptional performance defines exceptional software.",
       cta: "See our work",
     },
 
@@ -26,18 +26,18 @@ export const translations = {
     manifesto: {
       title: "How we think",
       items: [
-        { title: "Speed is strategy", desc: "Fast software wins. Period." },
+        { title: "Speed is strategy", desc: "Fast software wins. Every time." },
         {
-          title: "Less noise, more signal",
-          desc: "Every feature must earn its place.",
+          title: "Less noise, more value",
+          desc: "Every feature must justify its existence.",
         },
         {
           title: "Quality scales",
-          desc: "Technical debt is a choice we don't make.",
+          desc: "Technical debt is a choice we refuse to make.",
         },
         {
-          title: "Systems > Features",
-          desc: "We build foundations, not band-aids.",
+          title: "Systems over features",
+          desc: "We build foundations, not quick fixes.",
         },
       ],
     },
@@ -176,9 +176,9 @@ export const translations = {
 
     // Hero
     hero: {
-      title: "Software diseñado para ser rápido.",
+      title: "Software diseñado para la velocidad.",
       subtitle:
-        "Creamos productos y plataformas que responden al momento—porque la performance es parte del producto.",
+        "Diseñamos y construimos productos que responden al instante—porque el rendimiento excepcional define al software excepcional.",
       cta: "Ver nuestro trabajo",
     },
 
@@ -188,19 +188,19 @@ export const translations = {
       items: [
         {
           title: "La velocidad es estrategia",
-          desc: "El software rápido gana. Punto.",
+          desc: "El software rápido gana. Siempre.",
         },
         {
-          title: "Menos humo, más señal",
-          desc: "Cada feature debe ganarse su lugar.",
+          title: "Menos ruido, más valor",
+          desc: "Cada funcionalidad debe justificar su existencia.",
         },
         {
           title: "La calidad escala",
-          desc: "La deuda técnica es una elección que no hacemos.",
+          desc: "La deuda técnica es una elección que no tomamos.",
         },
         {
-          title: "Sistemas > Features",
-          desc: "Construimos fundaciones, no parches.",
+          title: "Sistemas sobre funcionalidades",
+          desc: "Construimos fundaciones sólidas, no soluciones temporales.",
         },
       ],
     },
@@ -208,7 +208,7 @@ export const translations = {
     // What we do
     whatWeDo: {
       title: "Qué hacemos",
-      subtitle: "Ingeniería que se mueve rápido",
+      subtitle: "Ingeniería que impulsa resultados",
       items: [
         {
           title: "Ingeniería de Producto",

@@ -14,52 +14,228 @@ export function CaseCard({ project, locale, featured = false }: CaseCardProps) {
 
   // Base64 blur placeholder for smooth loading
   const blurPlaceholder =
-    "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzE0MTQxNCIvPjwvc3ZnPg==";
+    "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzBhMGEwYSIvPjwvc3ZnPg==";
 
-  return (
-    <article
-      className={`group relative overflow-hidden rounded-2xl border border-white/5 bg-white/[0.02] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-cyan-500/20 hover:bg-white/[0.04] hover:shadow-2xl hover:shadow-cyan-500/10 ${featured ? "" : ""} `}
-    >
-      {/* Project Image - handles both logos and screenshots */}
-      {project.image && (
-        <div
-          className={`relative w-full overflow-hidden bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900 ${isLogoProject ? "aspect-[3/1]" : "aspect-[2.5/1]"} `}
-        >
-          {/* Subtle grid pattern background */}
-          <div
-            className="absolute inset-0 opacity-20"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)",
-              backgroundSize: "24px 24px",
-            }}
-          />
+  // For logo projects, use a simpler layout with logo in top-right
+  if (isLogoProject) {
+    return (
+      <article className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-br from-white/[0.04] via-white/[0.02] to-transparent p-6 transition-all duration-500 hover:border-white/[0.15] hover:shadow-2xl hover:shadow-cyan-500/5 sm:p-8 lg:p-10">
+        {/* Inner glow effect on hover */}
+        <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+          <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-violet-500/5" />
+        </div>
 
-          {/* Gradient accent for logo projects */}
-          {isLogoProject && (
-            <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 via-transparent to-violet-500/5" />
+        {/* Scope badge */}
+        <div className="relative mb-4">
+          <span className="inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1 text-xs font-medium tracking-wider text-white/50 uppercase">
+            {project.scope[locale]}
+          </span>
+        </div>
+
+        {/* Logo positioned in top-right */}
+        {project.image && (
+          <div className="absolute top-6 right-6 sm:top-8 sm:right-8 lg:top-10 lg:right-10">
+            <div className="relative h-14 w-36 sm:h-16 sm:w-44 lg:h-20 lg:w-52">
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                quality={95}
+                placeholder="blur"
+                blurDataURL={blurPlaceholder}
+                className="object-contain object-right transition-all duration-500 group-hover:drop-shadow-[0_0_25px_rgba(34,211,238,0.25)]"
+                sizes="220px"
+              />
+            </div>
+          </div>
+        )}
+
+        {/* Content */}
+        <div className="relative max-w-2xl">
+          {/* Role */}
+          <p className="mb-2 text-sm font-medium text-cyan-400">{project.role[locale]}</p>
+
+          {/* Description */}
+          <p className="mb-6 leading-relaxed text-white/60 lg:text-lg">
+            {project.description[locale]}
+          </p>
+
+          {/* Highlights */}
+          {featured && project.highlights?.[locale]?.length > 0 && (
+            <ul className="mb-6 grid gap-2">
+              {project.highlights[locale].map((highlight, index) => (
+                <li key={index} className="flex items-start gap-3 text-sm text-white/50">
+                  <svg
+                    className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400/70"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth={2}
+                    stroke="currentColor"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                  </svg>
+                  {highlight}
+                </li>
+              ))}
+            </ul>
           )}
 
-          {isLogoProject ? (
-            // Logo display - compact, positioned top-right with elegant styling
-            <div className="absolute inset-0 flex items-center justify-end p-6 sm:p-8">
-              <div className="relative h-10 w-28 sm:h-12 sm:w-32 md:h-14 md:w-36">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  quality={95}
-                  placeholder="blur"
-                  blurDataURL={blurPlaceholder}
-                  className="object-contain object-right transition-all duration-500 group-hover:scale-105 group-hover:drop-shadow-[0_0_25px_rgba(34,211,238,0.4)]"
-                  sizes="150px"
-                />
-              </div>
+          {/* Tech stack */}
+          {project.tech && project.tech.length > 0 && (
+            <div className="mb-6 flex flex-wrap gap-2">
+              {project.tech.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-md border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-white/50 transition-all duration-300 group-hover:border-white/[0.12] group-hover:text-white/70"
+                >
+                  {tech}
+                </span>
+              ))}
             </div>
-          ) : (
-            // Screenshot display - full coverage with elegant frame
-            <div className="absolute inset-0 p-3 sm:p-4">
-              <div className="relative h-full w-full overflow-hidden rounded-lg shadow-2xl ring-1 ring-white/10">
+          )}
+
+          {/* CTA Link */}
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-medium text-white/80 transition-all duration-300 hover:gap-3 hover:text-cyan-400"
+          >
+            {t.work.visitSite}
+            <svg
+              className="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={2}
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75"
+              />
+            </svg>
+          </a>
+        </div>
+      </article>
+    );
+  }
+
+  // For screenshot projects - horizontal layout with contained mockup
+  return (
+    <article className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-br from-white/[0.03] to-transparent transition-all duration-500 hover:border-white/[0.15] hover:shadow-2xl hover:shadow-cyan-500/5">
+      {/* Inner glow effect on hover */}
+      <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+        <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-violet-500/5" />
+      </div>
+
+      <div className="relative flex flex-col lg:flex-row">
+        {/* Content Section */}
+        <div className="flex-1 p-6 sm:p-8 lg:p-10">
+          {/* Scope badge */}
+          <div className="mb-4">
+            <span className="inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1 text-xs font-medium tracking-wider text-white/50 uppercase">
+              {project.scope[locale]}
+            </span>
+          </div>
+
+          {/* Title */}
+          <h3 className="mb-3 text-2xl font-semibold tracking-tight text-white transition-colors duration-300 group-hover:text-cyan-400 sm:text-3xl">
+            {project.title}
+          </h3>
+
+          {/* Role */}
+          <p className="mb-4 text-sm font-medium text-cyan-400">{project.role[locale]}</p>
+
+          {/* Description */}
+          <p className="mb-6 max-w-xl leading-relaxed text-white/60 lg:text-lg">
+            {project.description[locale]}
+          </p>
+
+          {/* Highlights */}
+          {featured && project.highlights?.[locale]?.length > 0 && (
+            <ul className="mb-6 grid gap-2">
+              {project.highlights[locale].map((highlight, index) => (
+                <li key={index} className="flex items-start gap-3 text-sm text-white/50">
+                  <svg
+                    className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400/70"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth={2}
+                    stroke="currentColor"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                  </svg>
+                  {highlight}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {/* Tech stack */}
+          {project.tech && project.tech.length > 0 && (
+            <div className="mb-6 flex flex-wrap gap-2">
+              {project.tech.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-md border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-white/50 transition-all duration-300 group-hover:border-white/[0.12] group-hover:text-white/70"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {/* CTA Link */}
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-medium text-white/80 transition-all duration-300 hover:gap-3 hover:text-cyan-400"
+          >
+            {t.work.visitSite}
+            <svg
+              className="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={2}
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75"
+              />
+            </svg>
+          </a>
+        </div>
+
+        {/* Screenshot Section - Clean contained mockup */}
+        {project.image && (
+          <div className="relative flex items-center justify-center bg-gradient-to-br from-neutral-900/50 to-neutral-950/50 p-6 sm:p-8 lg:w-[380px] lg:p-10">
+            {/* Subtle pattern */}
+            <div
+              className="absolute inset-0 opacity-20"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.03) 1px, transparent 0)",
+                backgroundSize: "16px 16px",
+              }}
+            />
+
+            {/* Browser mockup */}
+            <div className="relative w-full max-w-[260px] overflow-hidden rounded-lg border border-white/[0.08] bg-neutral-900 shadow-2xl">
+              {/* Browser chrome */}
+              <div className="flex items-center gap-1.5 border-b border-white/[0.06] bg-neutral-800/80 px-3 py-2">
+                <div className="h-2 w-2 rounded-full bg-white/20" />
+                <div className="h-2 w-2 rounded-full bg-white/20" />
+                <div className="h-2 w-2 rounded-full bg-white/20" />
+                <div className="ml-2 flex-1 truncate rounded-sm bg-white/[0.06] px-2 py-0.5 text-[9px] text-white/30">
+                  {project.url.replace("https://", "").replace("www.", "")}
+                </div>
+              </div>
+              {/* Screenshot - smaller aspect ratio to avoid cutting */}
+              <div className="relative aspect-[16/10]">
                 <Image
                   src={project.image}
                   alt={project.title}
@@ -68,101 +244,15 @@ export function CaseCard({ project, locale, featured = false }: CaseCardProps) {
                   placeholder="blur"
                   blurDataURL={blurPlaceholder}
                   className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  sizes="260px"
                 />
               </div>
             </div>
-          )}
 
-          {/* Gradient overlay - subtle for logos, stronger for screenshots */}
-          <div
-            className={`pointer-events-none absolute inset-0 ${
-              isLogoProject
-                ? "bg-gradient-to-t from-black/60 via-transparent to-transparent"
-                : "bg-gradient-to-t from-black/80 via-black/20 to-transparent"
-            } `}
-          />
-        </div>
-      )}
-
-      {/* Content */}
-      <div className={`relative ${featured ? "p-6 sm:p-8 lg:p-10" : "p-5 sm:p-6 lg:p-8"}`}>
-        {/* Gradient accent on hover */}
-        <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-violet-500/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-
-        <div className="relative">
-          {/* Header */}
-          <div className="mb-4">
-            <h3
-              className={`font-semibold tracking-tight text-white transition-colors duration-300 group-hover:text-cyan-400 ${featured ? "text-xl sm:text-2xl lg:text-3xl" : "text-lg sm:text-xl lg:text-2xl"} `}
-            >
-              {project.title}
-            </h3>
-            <div className="mt-2 flex flex-wrap items-center gap-2 text-sm sm:gap-3">
-              <span className="font-medium text-cyan-400">{project.role[locale]}</span>
-              <span className="text-white/20">·</span>
-              <span className="text-white/50">{project.scope[locale]}</span>
-            </div>
+            {/* Gradient overlay from left */}
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-black/20 to-transparent lg:w-12" />
           </div>
-
-          {/* Description */}
-          <p
-            className={`leading-relaxed text-white/60 ${featured ? "text-sm sm:text-base lg:text-lg" : "text-sm lg:text-base"} `}
-          >
-            {project.description[locale]}
-          </p>
-
-          {/* Highlights - only for featured */}
-          {featured && project.highlights?.[locale]?.length > 0 && (
-            <ul className="mt-5 grid gap-2">
-              {project.highlights[locale].map((highlight, index) => (
-                <li key={index} className="flex items-start gap-3 text-sm text-white/50">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-r from-cyan-400 to-violet-400" />
-                  {highlight}
-                </li>
-              ))}
-            </ul>
-          )}
-
-          {/* Tech stack - always show if available */}
-          {project.tech && project.tech.length > 0 && (
-            <div className="mt-5 flex flex-wrap gap-2">
-              {project.tech.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-white/50 transition-colors duration-300 group-hover:bg-cyan-500/10 group-hover:text-cyan-400/80"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          )}
-
-          {/* Link with external icon */}
-          <div className="mt-6">
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group/link inline-flex items-center gap-2 text-sm font-medium text-white transition-all duration-300 hover:gap-3 hover:text-cyan-400"
-            >
-              {t.work.visitSite}
-              <svg
-                className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-0.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={2}
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
-                />
-              </svg>
-            </a>
-          </div>
-        </div>
+        )}
       </div>
     </article>
   );

@@ -15,24 +15,33 @@ export function WorkHighlightsSection({ locale, showAll = false }: WorkHighlight
 
   return (
     <section className="relative bg-black py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      {/* Subtle background accent */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute top-0 left-1/2 h-[500px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-cyan-500/5 to-violet-500/5 blur-3xl" />
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         {/* Section header */}
         <AnimateOnScroll animation="slideUp" duration={600}>
-          <div className="mb-16">
-            <h2 className="mb-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <div className="mb-16 max-w-2xl">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-medium tracking-wider text-white/40 uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+              {locale === "es" ? "Portafolio" : "Portfolio"}
+            </div>
+            <h2 className="mb-4 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
               {t.work.title}
             </h2>
-            <p className="max-w-2xl text-lg text-white/50">{t.work.subtitle}</p>
+            <p className="text-lg text-white/50 lg:text-xl">{t.work.subtitle}</p>
           </div>
         </AnimateOnScroll>
 
         {/* Projects grid */}
-        <div className="grid gap-8 lg:gap-10">
+        <div className="grid gap-6 lg:gap-8">
           {projects.map((project, index) => (
             <AnimateOnScroll
               key={project.slug}
               animation="slideUp"
-              delay={index * 150}
+              delay={index * 100}
               duration={600}
             >
               <CaseCard project={project} locale={locale} featured />
