@@ -49,22 +49,6 @@ export function HeroSection({ locale }: HeroSectionProps) {
         />
       </div>
 
-      {/* Animated lines */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-20">
-        <div
-          className="absolute top-0 left-1/4 h-full w-px bg-gradient-to-b from-transparent via-cyan-500/50 to-transparent"
-          style={{
-            animation: "line-move 3s ease-in-out infinite",
-          }}
-        />
-        <div
-          className="absolute top-0 right-1/3 h-full w-px bg-gradient-to-b from-transparent via-violet-500/50 to-transparent"
-          style={{
-            animation: "line-move 4s ease-in-out infinite 1s",
-          }}
-        />
-      </div>
-
       {/* Main content area */}
       <div className="relative z-10 flex flex-1 items-center justify-center px-6">
         <div className="mx-auto max-w-5xl text-center">
@@ -166,18 +150,6 @@ export function HeroSection({ locale }: HeroSectionProps) {
           50% {
             opacity: 0.6;
             transform: translate(-50%, -50%) scale(1.2);
-          }
-        }
-
-        @keyframes line-move {
-          0%,
-          100% {
-            opacity: 0.2;
-            transform: scaleY(0.5);
-          }
-          50% {
-            opacity: 0.5;
-            transform: scaleY(1);
           }
         }
 
