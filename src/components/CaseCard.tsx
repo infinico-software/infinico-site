@@ -14,21 +14,12 @@ export function CaseCard({ project, locale, featured = false }: CaseCardProps) {
 
   return (
     <article
-      className={`
-        group relative overflow-hidden rounded-2xl border border-white/5 bg-white/[0.02]
-        transition-all duration-500 ease-out
-        hover:border-cyan-500/20 hover:bg-white/[0.04]
-        hover:-translate-y-1 hover:shadow-2xl hover:shadow-cyan-500/10
-        ${featured ? "" : ""}
-      `}
+      className={`group relative overflow-hidden rounded-2xl border border-white/5 bg-white/[0.02] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-cyan-500/20 hover:bg-white/[0.04] hover:shadow-2xl hover:shadow-cyan-500/10 ${featured ? "" : ""} `}
     >
       {/* Project Image - handles both logos and screenshots */}
       {project.image && (
         <div
-          className={`
-            relative w-full overflow-hidden bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900
-            ${isLogoProject ? "aspect-[3/1]" : "aspect-[16/9]"}
-          `}
+          className={`relative w-full overflow-hidden bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900 ${isLogoProject ? "aspect-[3/1]" : "aspect-[16/9]"} `}
         >
           {/* Subtle grid pattern background */}
           <div
@@ -77,13 +68,11 @@ export function CaseCard({ project, locale, featured = false }: CaseCardProps) {
 
           {/* Gradient overlay - subtle for logos, stronger for screenshots */}
           <div
-            className={`
-              pointer-events-none absolute inset-0
-              ${isLogoProject
+            className={`pointer-events-none absolute inset-0 ${
+              isLogoProject
                 ? "bg-gradient-to-t from-black/60 via-transparent to-transparent"
                 : "bg-gradient-to-t from-black/80 via-black/20 to-transparent"
-              }
-            `}
+            } `}
           />
         </div>
       )}
@@ -97,15 +86,12 @@ export function CaseCard({ project, locale, featured = false }: CaseCardProps) {
           {/* Header */}
           <div className="mb-4">
             <h3
-              className={`
-                font-semibold tracking-tight text-white transition-colors duration-300 group-hover:text-cyan-400
-                ${featured ? "text-xl sm:text-2xl lg:text-3xl" : "text-lg sm:text-xl lg:text-2xl"}
-              `}
+              className={`font-semibold tracking-tight text-white transition-colors duration-300 group-hover:text-cyan-400 ${featured ? "text-xl sm:text-2xl lg:text-3xl" : "text-lg sm:text-xl lg:text-2xl"} `}
             >
               {project.title}
             </h3>
-            <div className="mt-2 flex flex-wrap items-center gap-2 sm:gap-3 text-sm">
-              <span className="text-cyan-400 font-medium">{project.role[locale]}</span>
+            <div className="mt-2 flex flex-wrap items-center gap-2 text-sm sm:gap-3">
+              <span className="font-medium text-cyan-400">{project.role[locale]}</span>
               <span className="text-white/20">·</span>
               <span className="text-white/50">{project.scope[locale]}</span>
             </div>
@@ -113,10 +99,7 @@ export function CaseCard({ project, locale, featured = false }: CaseCardProps) {
 
           {/* Description */}
           <p
-            className={`
-              leading-relaxed text-white/60
-              ${featured ? "text-sm sm:text-base lg:text-lg" : "text-sm lg:text-base"}
-            `}
+            className={`leading-relaxed text-white/60 ${featured ? "text-sm sm:text-base lg:text-lg" : "text-sm lg:text-base"} `}
           >
             {project.description[locale]}
           </p>
@@ -139,10 +122,7 @@ export function CaseCard({ project, locale, featured = false }: CaseCardProps) {
               {project.tech.map((tech) => (
                 <span
                   key={tech}
-                  className="
-                    rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-white/50
-                    transition-colors duration-300 group-hover:bg-cyan-500/10 group-hover:text-cyan-400/80
-                  "
+                  className="rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-white/50 transition-colors duration-300 group-hover:bg-cyan-500/10 group-hover:text-cyan-400/80"
                 >
                   {tech}
                 </span>
@@ -156,10 +136,7 @@ export function CaseCard({ project, locale, featured = false }: CaseCardProps) {
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="
-                group/link inline-flex items-center gap-2 text-sm font-medium text-white
-                transition-all duration-300 hover:text-cyan-400 hover:gap-3
-              "
+              className="group/link inline-flex items-center gap-2 text-sm font-medium text-white transition-all duration-300 hover:gap-3 hover:text-cyan-400"
             >
               {t.work.visitSite}
               <svg

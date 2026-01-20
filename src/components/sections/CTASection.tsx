@@ -29,14 +29,7 @@ export function CTASection({ locale }: CTASectionProps) {
           <AnimateOnScroll animation="slideUp" delay={300} duration={600}>
             <a
               href={`mailto:${COMPANY.email}`}
-              className="
-                inline-flex items-center justify-center gap-2 px-8 py-4
-                text-base font-semibold rounded-full transition-all duration-300
-                bg-white text-black
-                hover:bg-cyan-400 hover:text-black hover:shadow-lg hover:shadow-cyan-400/25
-                hover:scale-105 active:scale-[0.98]
-                focus:outline-none focus:ring-2 focus:ring-cyan-400/50 focus:ring-offset-2 focus:ring-offset-black
-              "
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-base font-semibold text-black transition-all duration-300 hover:scale-105 hover:bg-cyan-400 hover:text-black hover:shadow-lg hover:shadow-cyan-400/25 focus:ring-2 focus:ring-cyan-400/50 focus:ring-offset-2 focus:ring-offset-black focus:outline-none active:scale-[0.98]"
             >
               {t.cta.button}
               <svg
