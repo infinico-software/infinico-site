@@ -1,5 +1,6 @@
 import { Locale } from "@/config/runtime";
 import { getTranslations } from "@/lib/i18n";
+import { AnimateOnScroll } from "@/components/AnimateOnScroll";
 
 interface WhatWeDoSectionProps {
   locale: Locale;
@@ -57,41 +58,38 @@ export function WhatWeDoSection({ locale }: WhatWeDoSectionProps) {
   ];
 
   return (
-    <section className="relative py-24 lg:py-32 bg-black">
+    <section className="relative bg-black py-24 lg:py-32">
       {/* Subtle background accent */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cyan-500/[0.02] to-transparent" />
 
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         {/* Section header */}
-        <div className="mb-16 text-center">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4">
-            {t.whatWeDo.title}
-          </h2>
-          <p className="text-lg text-white/50 max-w-2xl mx-auto">
-            {t.whatWeDo.subtitle}
-          </p>
-        </div>
+        <AnimateOnScroll animation="slideUp" duration={600}>
+          <div className="mb-16 text-center">
+            <h2 className="mb-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              {t.whatWeDo.title}
+            </h2>
+            <p className="mx-auto max-w-2xl text-lg text-white/50">{t.whatWeDo.subtitle}</p>
+          </div>
+        </AnimateOnScroll>
 
         {/* Services grid */}
         <div className="grid gap-8 md:grid-cols-3">
           {t.whatWeDo.items.map((item, index) => (
-            <article
-              key={index}
-              className="group relative p-8 rounded-2xl border border-white/5 bg-white/[0.02] transition-all duration-500 hover:border-cyan-500/20 hover:bg-white/[0.04]"
-            >
-              {/* Icon */}
-              <div className="mb-6 inline-flex items-center justify-center h-14 w-14 rounded-xl bg-gradient-to-br from-cyan-500/10 to-violet-500/10 text-cyan-400 group-hover:from-cyan-500/20 group-hover:to-violet-500/20 transition-all duration-300">
-                {icons[index]}
-              </div>
+            <AnimateOnScroll key={index} animation="slideUp" delay={index * 150} duration={500}>
+              <article className="group relative h-full rounded-2xl border border-white/5 bg-white/[0.02] p-8 transition-all duration-500 hover:border-cyan-500/20 hover:bg-white/[0.04]">
+                {/* Icon */}
+                <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/10 to-violet-500/10 text-cyan-400 transition-all duration-300 group-hover:from-cyan-500/20 group-hover:to-violet-500/20">
+                  {icons[index]}
+                </div>
 
-              <h3 className="text-xl font-semibold text-white mb-3">
-                {item.title}
-              </h3>
-              <p className="text-white/50 leading-relaxed">{item.desc}</p>
+                <h3 className="mb-3 text-xl font-semibold text-white">{item.title}</h3>
+                <p className="leading-relaxed text-white/50">{item.desc}</p>
 
-              {/* Corner accent */}
-              <div className="absolute top-0 right-0 h-24 w-24 bg-gradient-to-bl from-cyan-500/5 to-transparent rounded-tr-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            </article>
+                {/* Corner accent */}
+                <div className="absolute top-0 right-0 h-24 w-24 rounded-tr-2xl bg-gradient-to-bl from-cyan-500/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              </article>
+            </AnimateOnScroll>
           ))}
         </div>
       </div>

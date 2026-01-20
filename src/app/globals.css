@@ -113,6 +113,16 @@ body {
   }
 }
 
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
 /* ============================================================================
    UTILITY CLASSES
    ============================================================================ */
@@ -136,6 +146,10 @@ body {
 
 .animate-scan {
   animation: scan 3s linear infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
 }
 
 .animation-delay-2000 {

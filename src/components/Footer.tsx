@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Locale, PROFILES } from "@/config/runtime";
+import Image from "next/image";
+import { Locale } from "@/config/runtime";
 import { getTranslations } from "@/lib/i18n";
 import { COMPANY } from "@/config/runtime";
 
@@ -11,31 +12,59 @@ export function Footer({ locale }: FooterProps) {
   const t = getTranslations(locale);
   const year = new Date().getFullYear();
 
-  const teamLabel = { en: "Team", es: "Equipo" };
-  const contactLabel = { en: "Contact", es: "Contacto" };
   const pagesLabel = { en: "Pages", es: "Páginas" };
+  const contactLabel = { en: "Get in Touch", es: "Contáctanos" };
 
   return (
     <footer className="border-t border-white/5 bg-black">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
           {/* Brand */}
           <div className="md:col-span-2">
-            <Link
-              href={`/${locale}`}
-              className="text-xl font-bold tracking-tight text-white hover:text-cyan-400 transition-colors"
-            >
-              Infinico
+            <Link href={`/${locale}`} className="inline-block">
+              <Image
+                src="/logo.png"
+                alt="Infinico"
+                width={140}
+                height={36}
+                className="h-9 w-auto opacity-90 hover:opacity-100 transition-opacity"
+              />
             </Link>
             <p className="mt-4 text-sm text-white/50 max-w-sm">
               {t.footer.built}
             </p>
-            <a
-              href={`mailto:${COMPANY.email}`}
-              className="mt-4 inline-block text-sm text-white/70 hover:text-white transition-colors"
-            >
-              {COMPANY.email}
-            </a>
+            
+            {/* Contact CTA */}
+            <div className="mt-6 flex flex-col sm:flex-row items-start gap-4">
+              <a
+                href={`mailto:${COMPANY.email}`}
+                className="
+                  inline-flex items-center gap-2 px-5 py-2.5
+                  text-sm font-medium rounded-full
+                  bg-white/5 text-white border border-white/10
+                  transition-all duration-300
+                  hover:bg-cyan-500/10 hover:border-cyan-500/30 hover:text-cyan-400
+                "
+              >
+                <svg
+                  className="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  strokeWidth={1.5}
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
+                  />
+                </svg>
+                {contactLabel[locale]}
+              </a>
+              <span className="text-sm text-white/40">
+                {COMPANY.email}
+              </span>
+            </div>
           </div>
 
           {/* Pages */}
@@ -68,25 +97,6 @@ export function Footer({ locale }: FooterProps) {
                   {t.nav.contact}
                 </Link>
               </li>
-            </ul>
-          </div>
-
-          {/* Team */}
-          <div>
-            <h4 className="text-sm font-semibold text-white mb-4">
-              {teamLabel[locale]}
-            </h4>
-            <ul className="space-y-3">
-              {Object.values(PROFILES).map((profile) => (
-                <li key={profile.slug}>
-                  <Link
-                    href={`/${profile.slug}`}
-                    className="text-sm text-white/50 hover:text-white transition-colors"
-                  >
-                    {profile.name}
-                  </Link>
-                </li>
-              ))}
             </ul>
           </div>
         </div>

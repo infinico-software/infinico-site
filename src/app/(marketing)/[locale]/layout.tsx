@@ -24,7 +24,7 @@ export async function generateMetadata({
 
   const titles = {
     en: "Infinico Software — Software engineered for speed",
-    es: "Infinico Software — Software diseñado para ser instantáneo",
+    es: "Infinico Software — Software diseñado para ser rápido",
   };
 
   const descriptions = {
@@ -53,11 +53,20 @@ export async function generateMetadata({
       siteName: COMPANY.name,
       locale: locale === "es" ? "es_UY" : "en_US",
       type: "website",
+      images: [
+        {
+          url: "/api/og",
+          width: 1200,
+          height: 630,
+          alt: titles[locale as Locale] || titles.en,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: titles[locale as Locale] || titles.en,
       description: descriptions[locale as Locale] || descriptions.en,
+      images: ["/api/og"],
     },
     robots: {
       index: true,
@@ -66,10 +75,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function LocaleLayout({
-  children,
-  params,
-}: LocaleLayoutProps) {
+export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
   const { locale } = await params;
 
   // Validate locale
@@ -81,7 +87,7 @@ export default async function LocaleLayout({
     <>
       <ScrollProgress />
       <Header />
-      <main className="min-h-screen pt-16">{children}</main>
+      <main className="min-h-screen pt-20">{children}</main>
       <Footer locale={locale as Locale} />
       <BackToTop />
     </>

@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PROFILES, Locale, LOCALES } from "@/config/runtime";
 import ProfileLinkTree from "@/components/ProfileLinkTree";
+import { PersonJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 
 interface ProfilePageProps {
   params: Promise<{ locale: string }>;
@@ -19,9 +20,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const validLocale = LOCALES.includes(locale as Locale)
-    ? (locale as Locale)
-    : "en";
+  const validLocale = LOCALES.includes(locale as Locale) ? (locale as Locale) : "en";
 
   return {
     title: `${profile.name} | Infinico Software`,
@@ -41,7 +40,14 @@ export default async function FelipeLocalePage({ params }: ProfilePageProps) {
   }
 
   return (
-    <main className="min-h-screen bg-black flex items-center justify-center py-16">
+    <main className="flex min-h-screen items-center justify-center bg-black py-16">
+      <PersonJsonLd slug="felipe" locale={locale as Locale} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: `https://infinicosoftware.com/${locale}` },
+          { name: "Felipe Osano", url: `https://infinicosoftware.com/${locale}/felipe` },
+        ]}
+      />
       <ProfileLinkTree person="felipe" />
     </main>
   );

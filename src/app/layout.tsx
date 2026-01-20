@@ -2,6 +2,7 @@ import "./globals.css";
 import { Manrope } from "next/font/google";
 import { Metadata, Viewport } from "next";
 import { COMPANY } from "@/config/runtime";
+import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/JsonLd";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -33,6 +34,8 @@ export const metadata: Metadata = {
     "Next.js",
     "TypeScript",
     "Uruguay",
+    "fast software",
+    "product engineering",
   ],
   authors: [{ name: COMPANY.name }],
   creator: COMPANY.name,
@@ -51,29 +54,41 @@ export const metadata: Metadata = {
     title: `${COMPANY.name} — Software engineered for speed`,
     description:
       "We build products and platforms that feel instant—because performance is a feature.",
+    images: [
+      {
+        url: "/api/og",
+        width: 1200,
+        height: 630,
+        alt: `${COMPANY.name} - Software engineered for speed`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${COMPANY.name} — Software engineered for speed`,
     description:
       "We build products and platforms that feel instant—because performance is a feature.",
+    images: ["/api/og"],
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/logo-icon.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: [{ url: "/logo-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: "/favicon.ico",
   },
   manifest: "/manifest.json",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={manrope.variable}>
-      <body className="min-h-screen bg-black text-white antialiased">
-        {children}
-      </body>
+      <head>
+        <OrganizationJsonLd />
+        <WebSiteJsonLd />
+      </head>
+      <body className="min-h-screen bg-black text-white antialiased">{children}</body>
     </html>
   );
 }
