@@ -18,7 +18,7 @@ export const translations = {
     hero: {
       title: "Software engineered for speed.",
       subtitle:
-        "We design and build products that respond instantly—because exceptional performance defines exceptional software.",
+        "We design and build products that respond instantly. Because exceptional performance defines exceptional software.",
       cta: "See our work",
     },
 
@@ -176,9 +176,9 @@ export const translations = {
 
     // Hero
     hero: {
-      title: "Software diseñado para la velocidad.",
+      title: "Software diseñado para ser rápido.",
       subtitle:
-        "Diseñamos y construimos productos que responden al instante—porque el rendimiento excepcional define al software excepcional.",
+        "Diseñamos y construimos productos que responden al instante. Porque el rendimiento excepcional define al software excepcional.",
       cta: "Ver nuestro trabajo",
     },
 

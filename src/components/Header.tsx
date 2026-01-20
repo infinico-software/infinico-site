@@ -68,14 +68,28 @@ export function Header() {
     return pathname.startsWith(href);
   };
 
+  const isHomePage = pathname === `/${locale}` || pathname === `/${locale}/`;
+
+  const handleLogoClick = (e: React.MouseEvent) => {
+    if (isHomePage && isScrolled) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    // If not on home page, let Link handle navigation normally
+  };
+
   return (
     <header
-      className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${isScrolled ? "border-b border-white/5 bg-black/80 backdrop-blur-md" : "bg-transparent"} `}
+      className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${isScrolled ? "border-b border-white/10 bg-black/80 shadow-lg shadow-black/20 backdrop-blur-md" : ""} `}
     >
       <nav className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between">
           {/* Logo - responsive sizing */}
-          <Link href={`/${locale}`} className="group z-50 flex items-center gap-2">
+          <Link
+            href={`/${locale}`}
+            className="group z-50 flex items-center gap-2"
+            onClick={handleLogoClick}
+          >
             <Image
               src="/logo.png"
               alt="Infinico"
