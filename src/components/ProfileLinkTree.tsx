@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { PROFILES, COMPANY } from "@/config/runtime";
 import Image from "next/image";
-import { Mail, Download, ExternalLink } from "lucide-react";
+import { Mail, Download, ExternalLink, Copy, Check } from "lucide-react";
 
 // Brand icons with official logos
 const WhatsAppIcon = ({ className }: { className?: string }) => (
@@ -29,6 +30,33 @@ interface ProfileLinkTreeProps {
 
 export default function ProfileLinkTree({ person }: ProfileLinkTreeProps) {
   const profile = PROFILES[person];
+  const [wechatCopied, setWechatCopied] = useState(false);
+
+  const handleWeChatClick = async (e: React.MouseEvent, wechatId: string) => {
+    e.preventDefault();
+
+    // Copy WeChat ID to clipboard
+    try {
+      await navigator.clipboard.writeText(wechatId);
+      setWechatCopied(true);
+      setTimeout(() => setWechatCopied(false), 2000);
+    } catch {
+      // Fallback for older browsers
+      const textArea = document.createElement("textarea");
+      textArea.value = wechatId;
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textArea);
+      setWechatCopied(true);
+      setTimeout(() => setWechatCopied(false), 2000);
+    }
+
+    // Try to open WeChat app - will work if app is installed
+    setTimeout(() => {
+      window.location.href = `weixin://dl/business/?t=${wechatId}`;
+    }, 100);
+  };
 
   const links = [
     {
@@ -52,11 +80,13 @@ export default function ProfileLinkTree({ person }: ProfileLinkTreeProps) {
       ? [
           {
             id: "wechat",
-            label: `WeChat: ${profile.wechatId}`,
-            href: `weixin://dl/chat?${profile.wechatId}`,
-            icon: WeChatIcon,
-            gradient: "from-green-400 to-green-500",
+            label: wechatCopied ? "ID Copied! Opening WeChat..." : `WeChat: ${profile.wechatId}`,
+            href: "#",
+            icon: wechatCopied ? Check : WeChatIcon,
+            gradient: wechatCopied ? "from-green-500 to-green-600" : "from-green-400 to-green-500",
             hoverGradient: "hover:from-green-300 hover:to-green-400",
+            isWechat: true,
+            wechatId: profile.wechatId,
           },
         ]
       : []),
@@ -84,12 +114,12 @@ export default function ProfileLinkTree({ person }: ProfileLinkTreeProps) {
   ];
 
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center p-6">
+    <div className="flex min-h-screen items-center justify-center bg-black p-6">
       <div className="w-full max-w-md">
         {/* Profile Photo */}
         {profile.image && (
-          <div className="flex justify-center mb-6">
-            <div className="relative w-32 h-32 rounded-full overflow-hidden ring-2 ring-white/20 ring-offset-4 ring-offset-black">
+          <div className="mb-6 flex justify-center">
+            <div className="relative h-32 w-32 overflow-hidden rounded-full ring-2 ring-white/20 ring-offset-4 ring-offset-black">
               <Image
                 src={profile.image}
                 alt={profile.name}
@@ -102,39 +132,54 @@ export default function ProfileLinkTree({ person }: ProfileLinkTreeProps) {
         )}
 
         {/* Profile Header */}
-        <div className="text-center mb-10">
-          <h1 className="text-3xl font-bold text-white mb-2">{profile.name}</h1>
+        <div className="mb-10 text-center">
+          <h1 className="mb-2 text-3xl font-bold text-white">{profile.name}</h1>
           <p className="text-neutral-400">{profile.role.en}</p>
-          <p className="text-sm text-neutral-500 mt-1">@ {COMPANY.name}</p>
+          <p className="mt-1 text-sm text-neutral-500">@ {COMPANY.name}</p>
         </div>
 
         {/* Links */}
         <div className="space-y-4">
           {links.map((link, index) => {
             const Icon = link.icon;
+            const isWechat = "isWechat" in link && link.isWechat;
+            const wechatId = "wechatId" in link ? link.wechatId : undefined;
+
+            if (isWechat && wechatId) {
+              return (
+                <button
+                  key={link.id}
+                  onClick={(e) => handleWeChatClick(e, wechatId)}
+                  className={`group flex w-full items-center gap-4 rounded-xl bg-gradient-to-r p-4 ${link.gradient} ${link.hoverGradient} transform cursor-pointer shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl`}
+                  style={{
+                    animationDelay: `${index * 100}ms`,
+                  }}
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/20">
+                    <Icon className="h-5 w-5 text-white" />
+                  </div>
+                  <span className="flex-1 text-left font-medium text-white">{link.label}</span>
+                  <Copy className="h-4 w-4 text-white/60 transition-colors group-hover:text-white" />
+                </button>
+              );
+            }
+
             return (
               <a
                 key={link.id}
                 href={link.href}
                 target={link.id === "vcard" ? "_self" : "_blank"}
                 rel={link.id === "vcard" ? undefined : "noopener noreferrer"}
-                className={`
-                  group flex items-center gap-4 w-full p-4 rounded-xl
-                  bg-gradient-to-r ${link.gradient} ${link.hoverGradient}
-                  transition-all duration-300 transform hover:scale-[1.02]
-                  shadow-lg hover:shadow-xl
-                `}
+                className={`group flex w-full items-center gap-4 rounded-xl bg-gradient-to-r p-4 ${link.gradient} ${link.hoverGradient} transform shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl`}
                 style={{
                   animationDelay: `${index * 100}ms`,
                 }}
               >
-                <div className="w-10 h-10 flex items-center justify-center bg-white/20 rounded-lg">
-                  <Icon className="w-5 h-5 text-white" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/20">
+                  <Icon className="h-5 w-5 text-white" />
                 </div>
-                <span className="flex-1 text-white font-medium">
-                  {link.label}
-                </span>
-                <ExternalLink className="w-4 h-4 text-white/60 group-hover:text-white transition-colors" />
+                <span className="flex-1 font-medium text-white">{link.label}</span>
+                <ExternalLink className="h-4 w-4 text-white/60 transition-colors group-hover:text-white" />
               </a>
             );
           })}
@@ -144,7 +189,7 @@ export default function ProfileLinkTree({ person }: ProfileLinkTreeProps) {
         <div className="mt-12 text-center">
           <a
             href="/"
-            className="inline-flex items-center gap-2 text-neutral-500 hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-neutral-500 transition-colors hover:text-white"
           >
             <span className="text-sm">Visit</span>
             <span className="text-sm font-semibold">{COMPANY.domain}</span>

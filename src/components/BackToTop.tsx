@@ -26,22 +26,13 @@ export default function BackToTop() {
     <button
       onClick={scrollToTop}
       aria-label="Back to top"
-      className={`
-        fixed bottom-8 right-8 z-50
-        w-12 h-12 rounded-full
-        bg-white text-black
-        flex items-center justify-center
-        shadow-lg shadow-white/10
-        transition-all duration-300
-        hover:scale-110 hover:shadow-white/20
-        ${
-          visible
-            ? "opacity-100 translate-y-0 pointer-events-auto"
-            : "opacity-0 translate-y-4 pointer-events-none"
-        }
-      `}
+      className={`fixed right-4 bottom-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-white text-black shadow-lg shadow-white/10 transition-all duration-300 hover:scale-110 hover:shadow-white/20 active:scale-95 sm:right-8 sm:bottom-8 sm:h-12 sm:w-12 ${
+        visible
+          ? "pointer-events-auto translate-y-0 opacity-100"
+          : "pointer-events-none translate-y-4 opacity-0"
+      } `}
     >
-      <ArrowUp className="w-5 h-5" />
+      <ArrowUp className="h-5 w-5" />
     </button>
   );
 }

@@ -23,7 +23,7 @@ export function CaseCard({ project, locale, featured = false }: CaseCardProps) {
       {/* Project Image - handles both logos and screenshots */}
       {project.image && (
         <div
-          className={`relative w-full overflow-hidden bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900 ${isLogoProject ? "aspect-[3/1]" : "aspect-[16/9]"} `}
+          className={`relative w-full overflow-hidden bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900 ${isLogoProject ? "aspect-[3/1]" : "aspect-[2.5/1]"} `}
         >
           {/* Subtle grid pattern background */}
           <div
