@@ -176,7 +176,7 @@ export const translations = {
 
     // Hero
     hero: {
-      title: "Software diseñado para ser instantáneo.",
+      title: "Software diseñado para ser rápido.",
       subtitle:
         "Creamos productos y plataformas que responden al momento—porque la performance es parte del producto.",
       cta: "Ver nuestro trabajo",

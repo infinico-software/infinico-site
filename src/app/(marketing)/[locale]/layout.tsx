@@ -83,11 +83,22 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     notFound();
   }
 
+  const skipToContentLabel = locale === "es" ? "Saltar al contenido" : "Skip to content";
+
   return (
     <>
+      {/* Skip Navigation for Accessibility */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-cyan-500 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2 focus:ring-offset-black focus:outline-none"
+      >
+        {skipToContentLabel}
+      </a>
       <ScrollProgress />
       <Header />
-      <main className="min-h-screen pt-20">{children}</main>
+      <main id="main-content" className="min-h-screen pt-20">
+        {children}
+      </main>
       <Footer locale={locale as Locale} />
       <BackToTop />
     </>

@@ -14,11 +14,14 @@ export function Footer({ locale }: FooterProps) {
 
   const pagesLabel = { en: "Pages", es: "Páginas" };
   const contactLabel = { en: "Get in Touch", es: "Contáctanos" };
+  const legalLabel = { en: "Legal", es: "Legal" };
+  const privacyLabel = { en: "Privacy Policy", es: "Política de Privacidad" };
+  const termsLabel = { en: "Terms of Service", es: "Términos de Servicio" };
 
   return (
     <footer className="border-t border-white/5 bg-black">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-8">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-4 md:gap-8">
           {/* Brand */}
           <div className="md:col-span-2">
             <Link href={`/${locale}`} className="inline-block">
@@ -83,6 +86,29 @@ export function Footer({ locale }: FooterProps) {
                   className="text-sm text-white/50 transition-colors hover:text-white"
                 >
                   {t.nav.contact}
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Legal */}
+          <div>
+            <h4 className="mb-4 text-sm font-semibold text-white">{legalLabel[locale]}</h4>
+            <ul className="space-y-3">
+              <li>
+                <Link
+                  href={`/${locale}/privacy`}
+                  className="text-sm text-white/50 transition-colors hover:text-white"
+                >
+                  {privacyLabel[locale]}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={`/${locale}/terms`}
+                  className="text-sm text-white/50 transition-colors hover:text-white"
+                >
+                  {termsLabel[locale]}
                 </Link>
               </li>
             </ul>

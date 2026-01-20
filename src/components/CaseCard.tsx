@@ -12,6 +12,10 @@ export function CaseCard({ project, locale, featured = false }: CaseCardProps) {
   const t = getTranslations(locale);
   const isLogoProject = project.image?.includes("logo");
 
+  // Base64 blur placeholder for smooth loading
+  const blurPlaceholder =
+    "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzE0MTQxNCIvPjwvc3ZnPg==";
+
   return (
     <article
       className={`group relative overflow-hidden rounded-2xl border border-white/5 bg-white/[0.02] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-cyan-500/20 hover:bg-white/[0.04] hover:shadow-2xl hover:shadow-cyan-500/10 ${featured ? "" : ""} `}
@@ -45,6 +49,8 @@ export function CaseCard({ project, locale, featured = false }: CaseCardProps) {
                   alt={project.title}
                   fill
                   quality={95}
+                  placeholder="blur"
+                  blurDataURL={blurPlaceholder}
                   className="object-contain object-right transition-all duration-500 group-hover:scale-105 group-hover:drop-shadow-[0_0_25px_rgba(34,211,238,0.4)]"
                   sizes="150px"
                 />
@@ -59,6 +65,8 @@ export function CaseCard({ project, locale, featured = false }: CaseCardProps) {
                   alt={project.title}
                   fill
                   quality={95}
+                  placeholder="blur"
+                  blurDataURL={blurPlaceholder}
                   className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
