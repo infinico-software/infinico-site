@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Locale } from "@/config/runtime";
+import { Locale, PROFILES } from "@/config/runtime";
 import { getTranslations } from "@/lib/i18n";
 import { COMPANY } from "@/config/runtime";
 
@@ -11,29 +11,100 @@ export function Footer({ locale }: FooterProps) {
   const t = getTranslations(locale);
   const year = new Date().getFullYear();
 
+  const teamLabel = { en: "Team", es: "Equipo" };
+  const contactLabel = { en: "Contact", es: "Contacto" };
+  const pagesLabel = { en: "Pages", es: "Páginas" };
+
   return (
     <footer className="border-t border-white/5 bg-black">
-      <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          {/* Logo and tagline */}
-          <div className="flex flex-col gap-2">
+      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8">
+          {/* Brand */}
+          <div className="md:col-span-2">
             <Link
               href={`/${locale}`}
-              className="text-lg font-semibold tracking-tight text-white hover:text-cyan-400 transition-colors"
+              className="text-xl font-bold tracking-tight text-white hover:text-cyan-400 transition-colors"
             >
               Infinico
             </Link>
-            <p className="text-sm text-white/40">{t.footer.built}</p>
+            <p className="mt-4 text-sm text-white/50 max-w-sm">
+              {t.footer.built}
+            </p>
+            <a
+              href={`mailto:${COMPANY.email}`}
+              className="mt-4 inline-block text-sm text-white/70 hover:text-white transition-colors"
+            >
+              {COMPANY.email}
+            </a>
           </div>
 
-          {/* Links */}
-          <div className="flex items-center gap-6">
+          {/* Pages */}
+          <div>
+            <h4 className="text-sm font-semibold text-white mb-4">
+              {pagesLabel[locale]}
+            </h4>
+            <ul className="space-y-3">
+              <li>
+                <Link
+                  href={`/${locale}/work`}
+                  className="text-sm text-white/50 hover:text-white transition-colors"
+                >
+                  {t.nav.work}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={`/${locale}/about`}
+                  className="text-sm text-white/50 hover:text-white transition-colors"
+                >
+                  {t.nav.about}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={`/${locale}/contact`}
+                  className="text-sm text-white/50 hover:text-white transition-colors"
+                >
+                  {t.nav.contact}
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Team */}
+          <div>
+            <h4 className="text-sm font-semibold text-white mb-4">
+              {teamLabel[locale]}
+            </h4>
+            <ul className="space-y-3">
+              {Object.values(PROFILES).map((profile) => (
+                <li key={profile.slug}>
+                  <Link
+                    href={`/${profile.slug}`}
+                    className="text-sm text-white/50 hover:text-white transition-colors"
+                  >
+                    {profile.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom row */}
+        <div className="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-white/30">
+            © {year} {COMPANY.name}. {t.footer.rights}
+          </p>
+
+          {/* Socials */}
+          <div className="flex items-center gap-4">
             {COMPANY.socials.linkedin && (
               <a
                 href={COMPANY.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/40 hover:text-white transition-colors"
+                className="text-white/30 hover:text-white transition-colors"
                 aria-label="LinkedIn"
               >
                 <svg
@@ -50,7 +121,7 @@ export function Footer({ locale }: FooterProps) {
                 href={COMPANY.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/40 hover:text-white transition-colors"
+                className="text-white/30 hover:text-white transition-colors"
                 aria-label="GitHub"
               >
                 <svg
@@ -71,7 +142,7 @@ export function Footer({ locale }: FooterProps) {
                 href={COMPANY.socials.twitter}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/40 hover:text-white transition-colors"
+                className="text-white/30 hover:text-white transition-colors"
                 aria-label="Twitter"
               >
                 <svg
@@ -84,13 +155,6 @@ export function Footer({ locale }: FooterProps) {
               </a>
             )}
           </div>
-        </div>
-
-        {/* Copyright */}
-        <div className="mt-8 pt-8 border-t border-white/5">
-          <p className="text-xs text-white/30 text-center">
-            © {year} {COMPANY.name}. {t.footer.rights}
-          </p>
         </div>
       </div>
     </footer>

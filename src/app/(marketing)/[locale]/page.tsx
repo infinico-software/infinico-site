@@ -7,6 +7,7 @@ import {
   BuiltFastSection,
   CTASection,
 } from "@/components/sections";
+import StatsSection from "@/components/StatsSection";
 
 interface HomePageProps {
   params: Promise<{ locale: string }>;
@@ -19,6 +20,7 @@ export default async function HomePage({ params }: HomePageProps) {
     <>
       <HeroSection locale={locale as Locale} />
       <ManifestoSection locale={locale as Locale} />
+      <StatsSection locale={locale as Locale} />
       <WhatWeDoSection locale={locale as Locale} />
       <WorkHighlightsSection locale={locale as Locale} />
       <BuiltFastSection locale={locale as Locale} />

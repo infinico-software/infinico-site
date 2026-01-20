@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PROFILES, Locale, LOCALES } from "@/config/runtime";
-import { ProfileLinkTree } from "@/components/ProfileLinkTree";
+import ProfileLinkTree from "@/components/ProfileLinkTree";
 
 interface ProfilePageProps {
   params: Promise<{ locale: string }>;
@@ -42,7 +42,7 @@ export default async function FelipeLocalePage({ params }: ProfilePageProps) {
 
   return (
     <main className="min-h-screen bg-black flex items-center justify-center py-16">
-      <ProfileLinkTree profile={profile} locale={locale as Locale} />
+      <ProfileLinkTree person="felipe" />
     </main>
   );
 }

@@ -2,6 +2,8 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import ScrollProgress from "@/components/ScrollProgress";
+import BackToTop from "@/components/BackToTop";
 import { Locale, LOCALES, COMPANY } from "@/config/runtime";
 
 interface LocaleLayoutProps {
@@ -77,9 +79,11 @@ export default async function LocaleLayout({
 
   return (
     <>
+      <ScrollProgress />
       <Header />
       <main className="min-h-screen pt-16">{children}</main>
       <Footer locale={locale as Locale} />
+      <BackToTop />
     </>
   );
 }
