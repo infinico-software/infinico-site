@@ -79,7 +79,7 @@ export const translations = {
     builtFast: {
       title: "Built to be fast",
       subtitle:
-        "Performance isn't an afterthought—it's the foundation. Every decision we make prioritizes speed.",
+        "Performance isn't an afterthought. It's the foundation. Every decision we make prioritizes speed.",
       stats: [
         { value: "95+", label: "Lighthouse score" },
         { value: "<1s", label: "Time to interactive" },
@@ -107,7 +107,7 @@ export const translations = {
       },
       approach: {
         title: "Our approach",
-        text: "We're engineers who care about craft. We don't ship code—we ship experiences. Fast, reliable, beautiful experiences.",
+        text: "We're engineers who care about craft. We don't just ship code. We ship experiences. Fast, reliable, beautiful experiences.",
       },
       principles: {
         title: "Principles",
@@ -242,7 +242,7 @@ export const translations = {
     builtFast: {
       title: "Construido para ser rápido",
       subtitle:
-        "La performance no es un pensamiento posterior—es la fundación. Cada decisión que tomamos prioriza la velocidad.",
+        "La performance no es un pensamiento posterior. Es la fundación. Cada decisión que tomamos prioriza la velocidad.",
       stats: [
         { value: "95+", label: "Score Lighthouse" },
         { value: "<1s", label: "Tiempo a interactivo" },
@@ -270,7 +270,7 @@ export const translations = {
       },
       approach: {
         title: "Nuestro enfoque",
-        text: "Somos ingenieros que se preocupan por el oficio. No entregamos código—entregamos experiencias. Experiencias rápidas, confiables y hermosas.",
+        text: "Somos ingenieros que se preocupan por el oficio. No solo entregamos código. Entregamos experiencias. Experiencias rápidas, confiables y hermosas.",
       },
       principles: {
         title: "Principios",

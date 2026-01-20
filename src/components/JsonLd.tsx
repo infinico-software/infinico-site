@@ -33,7 +33,7 @@ export function OrganizationJsonLd() {
     },
     image: `https://${COMPANY.domain}/logo.png`,
     description:
-      "We build products and platforms that feel instant—because performance is a feature.",
+      "We build products and platforms that feel instant. Because performance is a feature.",
     email: COMPANY.email,
     sameAs: [PROFILES.martin.linkedin, PROFILES.felipe.linkedin, PROFILES.martin.github].filter(
       Boolean,
@@ -181,8 +181,8 @@ export function ProfessionalServiceJsonLd({ locale = "en" }: ServiceJsonLdProps)
     image: `https://${COMPANY.domain}/logo.png`,
     description:
       locale === "es"
-        ? "Creamos productos y plataformas que responden al momento—porque la performance es parte del producto."
-        : "We build products and platforms that feel instant—because performance is a feature.",
+        ? "Creamos productos y plataformas que responden al momento. Porque la performance es parte del producto."
+        : "We build products and platforms that feel instant. Because performance is a feature.",
     priceRange: "$$$",
     email: COMPANY.email,
     areaServed: {

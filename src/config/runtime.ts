@@ -110,8 +110,8 @@ export const PROJECTS: Project[] = [
       es: "Plataforma de Conciliaciones Bancarias",
     },
     description: {
-      en: "We built Nexo from the ground up—a reconciliations platform that processes thousands of transactions in seconds. Designed for speed, reliability, and scale.",
-      es: "Construimos Nexo desde cero—una plataforma de conciliaciones que procesa miles de transacciones en segundos. Diseñada para velocidad, confiabilidad y escala.",
+      en: "We built Nexo from the ground up: a reconciliations platform that processes thousands of transactions in seconds. Designed for speed, reliability, and scale.",
+      es: "Construimos Nexo desde cero: una plataforma de conciliaciones que procesa miles de transacciones en segundos. Diseñada para velocidad, confiabilidad y escala.",
     },
     highlights: {
       en: [
@@ -144,8 +144,8 @@ export const PROJECTS: Project[] = [
       es: "Performance y Conversión",
     },
     description: {
-      en: "Werner Bernheim's premium used car platform. We engineered the web experience for maximum performance and conversion—fast loads, smooth UX, and measurable results.",
-      es: "La plataforma premium de autos usados de Werner Bernheim. Diseñamos la experiencia web para máxima performance y conversión—cargas rápidas, UX fluida, y resultados medibles.",
+      en: "Werner Bernheim's premium used car platform. We engineered the web experience for maximum performance and conversion: fast loads, smooth UX, and measurable results.",
+      es: "La plataforma premium de autos usados de Werner Bernheim. Diseñamos la experiencia web para máxima performance y conversión: cargas rápidas, UX fluida, y resultados medibles.",
     },
     highlights: {
       en: [
@@ -178,8 +178,8 @@ export const PROJECTS: Project[] = [
       es: "Stakeholders y Delivery con ASCOMA",
     },
     description: {
-      en: "We led the project and stakeholder management for BUSCARS with ASCOMA. Our role: strategy, coordination, and delivery oversight—ensuring the vision became reality.",
-      es: "Lideramos el proyecto y la gestión de stakeholders para BUSCARS con ASCOMA. Nuestro rol: estrategia, coordinación y supervisión del delivery—asegurando que la visión se hiciera realidad.",
+      en: "We led the project and stakeholder management for BUSCARS with ASCOMA. Our role: strategy, coordination, and delivery oversight, ensuring the vision became reality.",
+      es: "Lideramos el proyecto y la gestión de stakeholders para BUSCARS con ASCOMA. Nuestro rol: estrategia, coordinación y supervisión del delivery, asegurando que la visión se hiciera realidad.",
     },
     highlights: {
       en: [

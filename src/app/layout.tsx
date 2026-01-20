@@ -23,11 +23,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: `${COMPANY.name} — Software engineered for speed`,
+    default: `${COMPANY.name} | Software engineered for speed`,
     template: `%s | ${COMPANY.name}`,
   },
   description:
-    "We build products and platforms that feel instant—because performance is a feature.",
+    "We build products and platforms that feel instant. Because performance is a feature.",
   metadataBase: new URL(`https://${COMPANY.domain}`),
   keywords: [
     "software development",
@@ -53,9 +53,9 @@ export const metadata: Metadata = {
     alternateLocale: "es_UY",
     url: `https://${COMPANY.domain}`,
     siteName: COMPANY.name,
-    title: `${COMPANY.name} — Software engineered for speed`,
+    title: `${COMPANY.name} | Software engineered for speed`,
     description:
-      "We build products and platforms that feel instant—because performance is a feature.",
+      "We build products and platforms that feel instant. Because performance is a feature.",
     images: [
       {
         url: "/api/og",
@@ -67,9 +67,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${COMPANY.name} — Software engineered for speed`,
+    title: `${COMPANY.name} | Software engineered for speed`,
     description:
-      "We build products and platforms that feel instant—because performance is a feature.",
+      "We build products and platforms that feel instant. Because performance is a feature.",
     images: ["/api/og"],
   },
   icons: {

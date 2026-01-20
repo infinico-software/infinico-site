@@ -23,13 +23,13 @@ export async function generateMetadata({
   const { locale } = await params;
 
   const titles = {
-    en: "Infinico Software — Software engineered for speed",
-    es: "Infinico Software — Software diseñado para ser rápido",
+    en: "Infinico Software | Software engineered for speed",
+    es: "Infinico Software | Software diseñado para ser rápido",
   };
 
   const descriptions = {
-    en: "We build products and platforms that feel instant—because performance is a feature.",
-    es: "Creamos productos y plataformas que responden al momento—porque la performance es parte del producto.",
+    en: "We build products and platforms that feel instant. Because performance is a feature.",
+    es: "Creamos productos y plataformas que responden al momento. Porque la performance es parte del producto.",
   };
 
   return {
