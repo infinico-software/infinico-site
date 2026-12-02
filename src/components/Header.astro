@@ -1,0 +1,228 @@
+---
+import Logo from "./Logo.astro";
+import { LANGS, type Lang } from "../data/site";
+import { UI, LANG_NAMES } from "../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang].nav;
+const links = [
+  ["#work", t.work],
+  ["#services", t.services],
+  ["#products", t.products],
+  ["#process", t.process],
+] as const;
+---
+
+<header class="hdr">
+  <div class="wrap bar">
+    <Logo href={`/${lang}/`} />
+    <nav class="nav" aria-label="Main">
+      {links.map(([href, label]) => <a href={href}>{label}</a>)}
+    </nav>
+    <div class="right">
+      <div class="langs" role="group" aria-label={t.language}>
+        {
+          LANGS.map((l) => (
+            <a
+              href={`/${l}/`}
+              hreflang={l}
+              lang={l}
+              title={LANG_NAMES[l]}
+              data-lang={l}
+              aria-current={l === lang ? "true" : undefined}
+            >
+              {l.toUpperCase()}
+            </a>
+          ))
+        }
+      </div>
+      <a class="btn btn-primary cta" href="#contact">{t.cta}</a>
+      <button class="burger" popovertarget="mnav" aria-label={t.menu}>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mnav" popover class="mnav">
+    <nav aria-label="Mobile">
+      {links.map(([href, label]) => <a href={href} data-close>{label}</a>)}
+      <a href="#contact" data-close>{t.contact}</a>
+    </nav>
+    <div class="mlangs">
+      {
+        LANGS.map((l) => (
+          <a href={`/${l}/`} hreflang={l} lang={l} data-lang={l} aria-current={l === lang ? "true" : undefined}>
+            {LANG_NAMES[l]}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</header>
+
+<script>
+  // Remember a manual language choice (edge middleware reads this cookie on "/").
+  document.querySelectorAll<HTMLAnchorElement>("[data-lang]").forEach((a) =>
+    a.addEventListener("click", () => {
+      document.cookie = `lang=${a.dataset.lang}; path=/; max-age=31536000; samesite=lax`;
+    }),
+  );
+  const menu = document.getElementById("mnav") as HTMLElement & { hidePopover?: () => void };
+  menu?.querySelectorAll("[data-close]").forEach((a) => a.addEventListener("click", () => menu.hidePopover?.()));
+  // Header gets a solid backdrop once you scroll.
+  const hdr = document.querySelector(".hdr")!;
+  const onScroll = () => hdr.classList.toggle("scrolled", scrollY > 12);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+</script>
+
+<style>
+  .hdr {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    padding-top: env(safe-area-inset-top);
+    transition: background-color 0.4s, border-color 0.4s, backdrop-filter 0.4s;
+    border-bottom: 1px solid transparent;
+  }
+  .hdr.scrolled {
+    background: rgb(5 6 8 / 0.72);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    border-color: var(--line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4.25rem;
+    gap: 1.5rem;
+  }
+  .nav {
+    display: none;
+    gap: 2.2rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .nav a {
+    transition: color 0.25s;
+  }
+  .nav a:hover {
+    color: #fff;
+  }
+  .right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .langs {
+    display: none;
+    gap: 0.15rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+  .langs a {
+    padding: 0.35rem 0.45rem;
+    border-radius: 6px;
+    color: var(--dim);
+    transition: color 0.25s;
+  }
+  .langs a:hover,
+  .langs a[aria-current] {
+    color: #fff;
+  }
+  .cta {
+    min-height: 2.5rem;
+    padding: 0 1.15rem;
+    font-size: 0.85rem;
+  }
+  .burger {
+    display: grid;
+    place-content: center;
+    gap: 6px;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .burger span {
+    display: block;
+    width: 16px;
+    height: 1.5px;
+    background: #fff;
+    border-radius: 2px;
+  }
+  .mnav {
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    padding: calc(6rem + env(safe-area-inset-top)) 1.5rem 2rem;
+    background: rgb(5 6 8 / 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: #fff;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0;
+    transition: opacity 0.35s var(--ease), display 0.35s allow-discrete, overlay 0.35s allow-discrete;
+  }
+  .mnav:popover-open {
+    display: flex;
+    opacity: 1;
+  }
+  @starting-style {
+    .mnav:popover-open {
+      opacity: 0;
+    }
+  }
+  .mnav nav {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .mnav nav a {
+    font-size: 2.4rem;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    padding: 0.2rem 0;
+  }
+  .mlangs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .mlangs a {
+    padding: 0.55rem 0.95rem;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .mlangs a[aria-current] {
+    color: #000;
+    background: #fff;
+    border-color: #fff;
+  }
+  @media (max-width: 479px) {
+    .cta {
+      display: none;
+    }
+  }
+  @media (min-width: 900px) {
+    .nav,
+    .langs {
+      display: flex;
+    }
+    .burger,
+    .mnav {
+      display: none !important;
+    }
+  }
+</style>

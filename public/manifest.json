@@ -1,11 +1,11 @@
 {
   "name": "Infinico Software",
   "short_name": "Infinico",
-  "description": "Software engineered for speed. Products and platforms that feel instant.",
+  "description": "Software that feels instant.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#050608",
+  "theme_color": "#050608",
   "orientation": "portrait-primary",
   "icons": [
     {

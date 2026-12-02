@@ -1,0 +1,35 @@
+---
+// "/" — on Vercel the edge middleware redirects before this file is served.
+// This page is the fallback (local preview, other hosts): pick language in the browser.
+import { LANGS, COMPANY } from "../data/site";
+import { LANG_NAMES } from "../i18n/ui";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{COMPANY.name}</title>
+    <link rel="canonical" href={`${COMPANY.url}/en/`} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={`${COMPANY.url}/${l}/`} />)}
+    <script is:inline>
+      (function () {
+        var ok = ["en", "es", "de", "pt"];
+        var m = document.cookie.match(/(?:^|;\s*)lang=(en|es|de|pt)/);
+        var lang = m ? m[1] : "en";
+        if (!m) {
+          var langs = navigator.languages || [navigator.language || "en"];
+          for (var i = 0; i < langs.length; i++) {
+            var c = String(langs[i]).slice(0, 2).toLowerCase();
+            if (ok.indexOf(c) > -1) { lang = c; break; }
+          }
+        }
+        location.replace("/" + lang + "/");
+      })();
+    </script>
+    <style>body{background:#050608;color:#9aa1aa;font:14px system-ui;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#fff;margin:0 .5rem}</style>
+  </head>
+  <body>
+    <noscript>{LANGS.map((l) => <a href={`/${l}/`}>{LANG_NAMES[l]}</a>)}</noscript>
+  </body>
+</html>

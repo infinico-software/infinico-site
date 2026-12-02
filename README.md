@@ -1,187 +1,29 @@
-# Infinico Software
+# Infinico Software — infinicosoftware.com
 
-**Software engineered for speed.** Official website and portfolio for Infinico Software.
-
-🌐 **Live:** [infinicosoftware.com](https://infinicosoftware.com)
-
----
-
-## Quick Start
+Static site built with **Astro**, hosted on **Vercel**. Brand guidelines live in `../lineamientos-de-marca.md`.
 
 ```bash
-# Install dependencies
 npm install
-
-# Run development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm run start
-
-# Lint code
-npm run lint
-
-# Format code
-npm run format
+npm run dev      # http://localhost:4321
+npm run build    # outputs dist/
+npm run preview
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the site.
+## Structure
 
----
+- `src/pages/[lang]/index.astro` — the one-page site, rendered for `en`, `es`, `de`, `pt`.
+- `src/i18n/ui.ts` — all interface copy in the 4 languages.
+- `src/data/projects.ts` — client cases and own products (edit here to add a project).
+- `src/data/site.ts` — company info, contact email, team profiles.
+- `src/pages/martin.astro`, `felipe.astro` — corporate business-card pages (QR targets).
+- `src/pages/api/vcard/[person].vcf.ts` — vCards generated at build time.
+- `middleware.ts` — Vercel edge middleware for `/`: saved language cookie > visitor country > English.
+- `vercel.json` — redirects (`/qr/*`, old Next.js URLs), vCard rewrite, cache and security headers.
 
-## Stack
+## Performance
 
-- **Framework:** Next.js 16 (App Router)
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS 4
-- **Font:** Manrope (variable, 200-800 weights)
-- **Hosting:** Vercel (optimized for edge/caching)
-- **i18n:** English (primary) + Spanish
-
----
-
-## Project Structure
-
-```
-src/
-├── app/
-│   ├── (marketing)/[locale]/     # Localized pages (en/es)
-│   │   ├── page.tsx              # Home
-│   │   ├── work/page.tsx         # Work/Cases
-│   │   ├── about/page.tsx        # About
-│   │   ├── contact/page.tsx      # Contact
-│   │   ├── martin/page.tsx       # Martin profile (localized)
-│   │   └── felipe/page.tsx       # Felipe profile (localized)
-│   ├── martin/page.tsx           # Martin profile (root)
-│   ├── felipe/page.tsx           # Felipe profile (root)
-│   ├── qr/[slug]/route.ts        # QR redirect handler (302)
-│   ├── api/vcard/[person]/       # vCard download API
-│   ├── sitemap.ts                # Dynamic sitemap
-│   ├── robots.ts                 # Robots.txt config
-│   └── not-found.tsx             # 404 page
-├── components/
-│   ├── sections/                 # Page sections
-│   ├── Header.tsx
-│   ├── Footer.tsx
-│   ├── CaseCard.tsx
-│   ├── CTAButton.tsx
-│   ├── LanguageSwitch.tsx
-│   └── ProfileLinkTree.tsx       # Premium linktree component
-├── config/
-│   └── runtime.ts                # SINGLE SOURCE OF TRUTH for config
-└── lib/
-    └── i18n.ts                   # Translations & locale utilities
-```
-
----
-
-## Configuration
-
-All configurable data lives in **`src/config/runtime.ts`**:
-
-### Team Profiles
-
-```typescript
-PROFILES.martin = {
-  whatsapp: "59899000000", // Update with real number
-  wechatId: "MARTIN_WECHAT_ID", // Update with real ID
-  calendarUrl: "https://cal.com/martin-infinico",
-  // ...
-};
-```
-
-### Projects/Cases
-
-```typescript
-PROJECTS = [
-  {
-    slug: "nexo",
-    title: "Nexo",
-    url: "https://nexo.infinicosoftware.com",
-    // ...
-  },
-];
-```
-
-### QR Redirects
-
-- `/qr/martin` → `/martin` (302)
-- `/qr/felipe` → `/felipe` (302)
-- `/qr/[unknown]` → `/en/contact` (302)
-
----
-
-## Performance Decisions
-
-### 🚀 What we did for speed:
-
-1. **Minimal JavaScript**
-   - No heavy animation libraries
-   - CSS animations with `prefers-reduced-motion` support
-   - React 19 with compiler optimization
-
-2. **Font Optimization**
-   - Manrope via `next/font` (preloaded, subset)
-   - `display: swap` for fast text rendering
-
-3. **Zero Client-Side Routing Overhead**
-   - Static generation for all marketing pages
-   - Server Components by default
-
-4. **Image Strategy**
-   - Ready for Next/Image with AVIF/WebP
-   - No images on initial load (text-focused design)
-
-5. **CSS Performance**
-   - Tailwind CSS 4 (smaller output)
-   - No external stylesheets
-   - Minimal custom CSS
-
-6. **Caching Strategy**
-   - Static pages cached at edge (Vercel)
-   - API routes with appropriate Cache-Control headers
-
-7. **Bundle Size**
-   - Only `"use client"` where strictly needed
-   - No framer-motion (pure CSS animations)
-
-### Target Metrics:
-
-- **Lighthouse Mobile:** 95+
-- **LCP:** < 1.5s
-- **FID:** < 100ms
-- **CLS:** 0
-
----
-
-## i18n (Internationalization)
-
-Routes are structured as `/[locale]/...`:
-
-- `/en` - English (default)
-- `/es` - Spanish
-
-To add a new language:
-
-1. Add locale to `LOCALES` in `src/config/runtime.ts`
-2. Add translations in `src/lib/i18n.ts`
-
----
-
-## Deploy
-
-```bash
-# Build and deploy to Vercel
-vercel --prod
-```
-
-Or connect the GitHub repo to Vercel for automatic deployments.
-
----
-
-## License
-
-Private - Infinico Software © 2026
+- Zero framework JavaScript; ~1 KB of JS total (scroll reveal, language cookie, load-time badge).
+- All CSS inlined; each page is ~11 KB gzipped.
+- Poppins self-hosted (3 × 8 KB woff2, latin subset), two weights preloaded.
+- Images optimized to responsive WebP at build time (`astro:assets`).
+- Animations are CSS-only (transform/opacity) and respect `prefers-reduced-motion`.
