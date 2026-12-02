@@ -60,6 +60,27 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
       </div>
     </section>
 
+    <!-- WHY -->
+    <section class="section" id="why">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">{t.why.eyebrow}</p>
+          <h2 class="h-section">{t.why.title}</h2>
+        </div>
+        <div class="why">
+          {
+            t.why.items.map((w, i) => (
+              <article class="why-item" data-reveal style={`--d:${i * 120}ms`}>
+                <span class="idx">{pad(i)}</span>
+                <h3>{w.title}</h3>
+                <p class="muted">{w.text}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
     <!-- SPEED -->
     <section class="section speed">
       <div class="wrap">
@@ -305,8 +326,9 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
   }
   .hero-title {
     font-weight: 300;
-    font-size: clamp(3rem, 10.5vw, 8.4rem);
-    line-height: 0.98;
+    font-size: clamp(2.3rem, 5.6vw, 5.2rem);
+    line-height: 1.04;
+    max-width: 22ch;
     letter-spacing: -0.055em;
   }
   .hero-title .line {
@@ -440,6 +462,27 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
     padding-bottom: 1.5rem;
   }
   @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ---------- WHY ---------- */
+  .why {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .why-item {
+    display: grid;
+    gap: 0.8rem;
+    align-content: start;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-2);
+  }
+  .why-item h3 {
+    font-weight: 300;
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+    letter-spacing: -0.03em;
+  }
+  @media (min-width: 900px) {
+    .why { grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+  }
 
   /* ---------- SPEED ---------- */
   .stats {

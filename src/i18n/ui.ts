@@ -9,9 +9,9 @@ export const LANG_NAMES: Record<Lang, string> = {
 
 const en = {
   meta: {
-    title: "Infinico Software — Software that feels instant",
+    title: "Infinico Software — You grow the business. We take care of the systems.",
     description:
-      "Infinico designs, builds and runs fast, reliable software for ambitious companies: websites, platforms, products and business systems. Montevideo, Uruguay.",
+      "Infinico designs, builds and runs the software businesses depend on — and stands behind it in production. Websites, platforms, products and business systems. Montevideo, Uruguay.",
   },
   nav: {
     work: "Work",
@@ -25,18 +25,27 @@ const en = {
   },
   hero: {
     eyebrow: "Software studio · Montevideo",
-    title1: "Software that",
-    title2: "feels instant.",
-    sub: "We design, build and run the systems serious companies depend on. Websites, platforms, products and internal tools — engineered for speed, built to last.",
+    title1: "You grow the business.",
+    title2: "We take care of the systems.",
+    sub: "We specialize in understanding how each business really works. We design, build and run the software yours needs: a solid pillar, so you can keep growing.",
     cta1: "Start a project",
     cta2: "See our work",
     loaded: "This page loaded in",
   },
   clients: { label: "Trusted by" },
+  why: {
+    eyebrow: "Why Infinico",
+    title: "In the age of AI, anyone can write code. Understanding your business is another story.",
+    items: [
+      { title: "We understand your business", text: "Before any code, we learn how you sell, operate and decide. AI can write a function; it can't tell you which system your company actually needs." },
+      { title: "We take care of it", text: "We don't hand over code and disappear. We run what we build: monitoring, backups, improvements. When something matters, you talk to a founder — not a ticket queue." },
+      { title: "Proven when it counts", text: "Live events, launch days, sales peaks. We test our systems under real load before your first customer ever touches them." },
+    ],
+  },
   speed: {
-    eyebrow: "Performance",
-    title: "Speed is not a feature. It's the first impression.",
-    sub: "Your customers feel speed before they read a single word. We measure every millisecond — then we test under load, so it holds on the busiest day of the year.",
+    eyebrow: "Track record",
+    title: "Proof, not promises.",
+    sub: "And yes — everything we build is fast. Speed isn't our pitch. It's the standard.",
     stats: [
       { value: "727", unit: "req/s", label: "sustained in production load tests, with zero server errors" },
       { value: "7", unit: "min", label: "from a price change in the catalog to the live website, automatically" },
@@ -109,9 +118,9 @@ export type Dict = typeof en;
 
 const es: Dict = {
   meta: {
-    title: "Infinico Software — Software que se siente instantáneo",
+    title: "Infinico Software — Vos hacé crecer tu negocio. De los sistemas nos encargamos nosotros.",
     description:
-      "Infinico diseña, construye y opera software rápido y confiable para empresas ambiciosas: sitios, plataformas, productos y sistemas de gestión. Montevideo, Uruguay.",
+      "Infinico diseña, construye y opera el software del que dependen las empresas, y responde por él en producción. Sitios, plataformas, productos y sistemas de gestión. Montevideo, Uruguay.",
   },
   nav: {
     work: "Proyectos",
@@ -125,18 +134,27 @@ const es: Dict = {
   },
   hero: {
     eyebrow: "Estudio de software · Montevideo",
-    title1: "Software que",
-    title2: "se siente instantáneo.",
-    sub: "Diseñamos, construimos y operamos los sistemas de los que dependen las empresas serias. Sitios, plataformas, productos y herramientas internas — hechos para ser rápidos, construidos para durar.",
+    title1: "Vos hacé crecer tu negocio.",
+    title2: "De los sistemas nos encargamos nosotros.",
+    sub: "Somos expertos en entender cómo funciona cada negocio. Diseñamos, construimos y operamos el software que el tuyo necesita: un pilar firme para que sigas creciendo.",
     cta1: "Empezar un proyecto",
     cta2: "Ver proyectos",
     loaded: "Esta página cargó en",
   },
   clients: { label: "Confían en nosotros" },
+  why: {
+    eyebrow: "Por qué Infinico",
+    title: "En la era de la IA, cualquiera escribe código. Entender tu negocio, no.",
+    items: [
+      { title: "Entendemos tu negocio", text: "Antes de escribir código, aprendemos cómo vendés, operás y decidís. La IA puede escribir una función; no puede decirte qué sistema necesita tu empresa." },
+      { title: "Nos hacemos cargo", text: "No entregamos código y desaparecemos. Operamos lo que construimos: monitoreo, respaldos, mejoras. Cuando algo importa, hablás con un fundador, no con una fila de tickets." },
+      { title: "Probado cuando importa", text: "Eventos en vivo, lanzamientos, picos de venta. Probamos nuestros sistemas bajo carga real antes de que los toque tu primer cliente." },
+    ],
+  },
   speed: {
-    eyebrow: "Performance",
-    title: "La velocidad no es un detalle. Es la primera impresión.",
-    sub: "Tus clientes sienten la velocidad antes de leer una palabra. Medimos cada milisegundo y probamos bajo carga, para que aguante el día de más movimiento del año.",
+    eyebrow: "Resultados",
+    title: "Pruebas, no promesas.",
+    sub: "Y sí: todo lo que hacemos es rápido. La velocidad no es nuestro argumento. Es el estándar.",
     stats: [
       { value: "727", unit: "req/s", label: "sostenidos en pruebas de carga en producción, sin un solo error" },
       { value: "7", unit: "min", label: "desde un cambio de precio en el catálogo hasta el sitio publicado, automático" },
@@ -207,9 +225,9 @@ const es: Dict = {
 
 const de: Dict = {
   meta: {
-    title: "Infinico Software — Software, die sich sofort anfühlt",
+    title: "Infinico Software — Sie lassen Ihr Geschäft wachsen. Um die Systeme kümmern wir uns.",
     description:
-      "Infinico entwirft, entwickelt und betreibt schnelle, zuverlässige Software für ambitionierte Unternehmen: Websites, Plattformen, Produkte und Geschäftssysteme. Montevideo, Uruguay.",
+      "Infinico entwirft, entwickelt und betreibt die Software, von der Unternehmen abhängen — und steht im Livebetrieb dafür ein. Websites, Plattformen, Produkte und Geschäftssysteme. Montevideo, Uruguay.",
   },
   nav: {
     work: "Projekte",
@@ -223,18 +241,27 @@ const de: Dict = {
   },
   hero: {
     eyebrow: "Software-Studio · Montevideo",
-    title1: "Software, die",
-    title2: "sich sofort anfühlt.",
-    sub: "Wir entwerfen, entwickeln und betreiben die Systeme, auf die sich anspruchsvolle Unternehmen verlassen. Websites, Plattformen, Produkte und interne Tools — auf Geschwindigkeit ausgelegt, für Jahre gebaut.",
+    title1: "Sie lassen Ihr Geschäft wachsen.",
+    title2: "Um die Systeme kümmern wir uns.",
+    sub: "Wir sind darauf spezialisiert zu verstehen, wie jedes Unternehmen wirklich funktioniert. Wir entwerfen, entwickeln und betreiben die Software, die Ihres braucht: ein stabiles Fundament, damit Sie weiter wachsen.",
     cta1: "Projekt starten",
     cta2: "Projekte ansehen",
     loaded: "Diese Seite lud in",
   },
   clients: { label: "Vertrauen uns" },
+  why: {
+    eyebrow: "Warum Infinico",
+    title: "Im Zeitalter der KI kann jeder Code schreiben. Ihr Geschäft zu verstehen, ist etwas anderes.",
+    items: [
+      { title: "Wir verstehen Ihr Geschäft", text: "Bevor wir Code schreiben, lernen wir, wie Sie verkaufen, arbeiten und entscheiden. KI kann eine Funktion schreiben; sie kann Ihnen nicht sagen, welches System Ihr Unternehmen braucht." },
+      { title: "Wir kümmern uns darum", text: "Wir liefern keinen Code ab und verschwinden. Wir betreiben, was wir bauen: Monitoring, Backups, Weiterentwicklung. Wenn es darauf ankommt, sprechen Sie mit einem Gründer — nicht mit einem Ticketsystem." },
+      { title: "Bewährt, wenn es zählt", text: "Live-Events, Launch-Tage, Verkaufsspitzen. Wir testen unsere Systeme unter echter Last, bevor Ihr erster Kunde sie nutzt." },
+    ],
+  },
   speed: {
-    eyebrow: "Performance",
-    title: "Geschwindigkeit ist kein Detail. Sie ist der erste Eindruck.",
-    sub: "Ihre Kunden spüren Geschwindigkeit, bevor sie ein Wort lesen. Wir messen jede Millisekunde und testen unter Last — damit alles auch am stärksten Tag des Jahres hält.",
+    eyebrow: "Ergebnisse",
+    title: "Beweise statt Versprechen.",
+    sub: "Und ja: Alles, was wir bauen, ist schnell. Geschwindigkeit ist nicht unser Argument. Sie ist der Standard.",
     stats: [
       { value: "727", unit: "req/s", label: "in Produktions-Lasttests gehalten, ohne einen einzigen Serverfehler" },
       { value: "7", unit: "Min.", label: "von einer Preisänderung im Katalog bis zur Live-Website, automatisch" },
@@ -305,9 +332,9 @@ const de: Dict = {
 
 const pt: Dict = {
   meta: {
-    title: "Infinico Software — Software que parece instantâneo",
+    title: "Infinico Software — Você faz seu negócio crescer. Dos sistemas, cuidamos nós.",
     description:
-      "A Infinico projeta, desenvolve e opera software rápido e confiável para empresas ambiciosas: sites, plataformas, produtos e sistemas de gestão. Montevidéu, Uruguai.",
+      "A Infinico projeta, desenvolve e opera o software do qual as empresas dependem — e responde por ele em produção. Sites, plataformas, produtos e sistemas de gestão. Montevidéu, Uruguai.",
   },
   nav: {
     work: "Projetos",
@@ -321,18 +348,27 @@ const pt: Dict = {
   },
   hero: {
     eyebrow: "Estúdio de software · Montevidéu",
-    title1: "Software que",
-    title2: "parece instantâneo.",
-    sub: "Projetamos, desenvolvemos e operamos os sistemas dos quais empresas sérias dependem. Sites, plataformas, produtos e ferramentas internas — feitos para ser rápidos, construídos para durar.",
+    title1: "Você faz seu negócio crescer.",
+    title2: "Dos sistemas, cuidamos nós.",
+    sub: "Somos especialistas em entender como cada negócio realmente funciona. Projetamos, desenvolvemos e operamos o software de que o seu precisa: um pilar firme para você seguir crescendo.",
     cta1: "Começar um projeto",
     cta2: "Ver projetos",
     loaded: "Esta página carregou em",
   },
   clients: { label: "Confiam em nós" },
+  why: {
+    eyebrow: "Por que a Infinico",
+    title: "Na era da IA, qualquer um escreve código. Entender seu negócio, não.",
+    items: [
+      { title: "Entendemos seu negócio", text: "Antes de escrever código, aprendemos como você vende, opera e decide. A IA escreve uma função; não diz qual sistema sua empresa precisa." },
+      { title: "Cuidamos de tudo", text: "Não entregamos código e sumimos. Operamos o que construímos: monitoramento, backups, melhorias. Quando algo importa, você fala com um fundador, não com uma fila de tickets." },
+      { title: "Comprovado quando importa", text: "Eventos ao vivo, lançamentos, picos de vendas. Testamos nossos sistemas sob carga real antes que seu primeiro cliente os use." },
+    ],
+  },
   speed: {
-    eyebrow: "Performance",
-    title: "Velocidade não é detalhe. É a primeira impressão.",
-    sub: "Seus clientes sentem a velocidade antes de ler uma palavra. Medimos cada milissegundo e testamos sob carga, para aguentar o dia mais movimentado do ano.",
+    eyebrow: "Resultados",
+    title: "Provas, não promessas.",
+    sub: "E sim: tudo o que fazemos é rápido. Velocidade não é nosso argumento. É o padrão.",
     stats: [
       { value: "727", unit: "req/s", label: "sustentadas em testes de carga em produção, sem nenhum erro" },
       { value: "7", unit: "min", label: "de uma mudança de preço no catálogo até o site publicado, automaticamente" },
