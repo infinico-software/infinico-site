@@ -55,7 +55,7 @@ const links = [
       <nav aria-label="Mobile">
         {[...links, ["#contact", t.contact] as const].map(([href, label], i) => (
           <a href={href} data-close style={`--i:${i}`}>
-            <span class="mnum">0{i + 1}</span>{label}
+            {label}
           </a>
         ))}
       </nav>
@@ -295,9 +295,7 @@ const links = [
     }
   }
   .mnav nav a {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
+    display: block;
     padding: 0.85rem 0;
     border-bottom: 1px solid var(--line);
     font-size: clamp(1.9rem, 8.5vw, 2.6rem);
@@ -306,13 +304,6 @@ const links = [
     line-height: 1.1;
   }
   .mnav nav a:active { color: var(--muted); }
-  .mnum {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--dim);
-    font-variant-numeric: tabular-nums;
-  }
   .mfoot {
     display: grid;
     gap: 1.25rem;
