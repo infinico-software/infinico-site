@@ -27,6 +27,37 @@ export interface Case {
 
 export const CASES: Case[] = [
   {
+    slug: "buscars",
+    client: "BUSCARS · ASCOMA",
+    feature: true,
+    industry: {
+      en: "Automotive · Marketplace",
+      es: "Automotriz · Marketplace",
+      de: "Automobil · Marktplatz",
+      pt: "Automotivo · Marketplace",
+    },
+    title: {
+      en: "The marketplace of Uruguay's car dealers' association",
+      es: "El marketplace de la asociación de concesionarios del Uruguay",
+      de: "Der Marktplatz des uruguayischen Autohändlerverbands",
+      pt: "O marketplace da associação de concessionárias do Uruguai",
+    },
+    summary: {
+      en: "New and used cars from verified ASCOMA members only. Stock imports from dealer systems, a Meta catalog feed for ads, an analytics dashboard and an API consumed by a bank's car-financing app.",
+      es: "Autos nuevos y usados solo de socios verificados de ASCOMA. Importación de stock desde los sistemas de cada concesionario, feed de catálogo para anuncios en Meta, dashboard de analytics y una API que consume la app de financiación de un banco.",
+      de: "Neu- und Gebrauchtwagen ausschließlich von verifizierten ASCOMA-Mitgliedern. Bestandsimport aus Händlersystemen, Meta-Katalogfeed für Anzeigen, Analytics-Dashboard und eine API für die Autofinanzierungs-App einer Bank.",
+      pt: "Carros novos e usados apenas de associados verificados da ASCOMA. Importação de estoque dos sistemas das concessionárias, feed de catálogo para anúncios na Meta, dashboard de analytics e uma API usada pelo app de financiamento de um banco.",
+    },
+    points: {
+      en: ["Automatic stock sync from dealer platforms", "Integration with a bank's financing app", "Meta catalog for dynamic ads"],
+      es: ["Sincronización automática de stock", "Integración con la app de financiación de un banco", "Catálogo de Meta para anuncios dinámicos"],
+      de: ["Automatischer Bestandsabgleich", "Integration in die Finanzierungs-App einer Bank", "Meta-Katalog für dynamische Anzeigen"],
+      pt: ["Sincronização automática de estoque", "Integração com o app de financiamento de um banco", "Catálogo da Meta para anúncios dinâmicos"],
+    },
+    url: "https://buscars.uy",
+    image: buscars,
+  },
+  {
     slug: "werner-bernheim",
     client: "Werner Bernheim",
     feature: true,
@@ -37,10 +68,10 @@ export const CASES: Case[] = [
       pt: "Automotivo · Concessionária",
     },
     title: {
-      en: "A complete digital ecosystem for a leading car dealer",
-      es: "Un ecosistema digital completo para un concesionario líder",
-      de: "Ein komplettes digitales Ökosystem für ein führendes Autohaus",
-      pt: "Um ecossistema digital completo para uma concessionária líder",
+      en: "A complete digital ecosystem for a car dealer",
+      es: "Un ecosistema digital completo para un concesionario",
+      de: "Ein komplettes digitales Ökosystem für ein Autohaus",
+      pt: "Um ecossistema digital completo para uma concessionária",
     },
     summary: {
       en: "Corporate website, trucks & buses site, central product catalog (PIM), certified used-car site, sales CRM and test-drive event platform — all connected.",
@@ -76,37 +107,6 @@ export const CASES: Case[] = [
     },
     url: "https://usadosseleccionados.uy",
     image: usados,
-  },
-  {
-    slug: "buscars",
-    client: "BUSCARS · ASCOMA",
-    feature: true,
-    industry: {
-      en: "Automotive · Marketplace",
-      es: "Automotriz · Marketplace",
-      de: "Automobil · Marktplatz",
-      pt: "Automotivo · Marketplace",
-    },
-    title: {
-      en: "The marketplace of Uruguay's car dealers' association",
-      es: "El marketplace de la asociación de concesionarios del Uruguay",
-      de: "Der Marktplatz des uruguayischen Autohändlerverbands",
-      pt: "O marketplace da associação de concessionárias do Uruguai",
-    },
-    summary: {
-      en: "New and used cars from verified ASCOMA members only. Stock imports from dealer systems, a Meta catalog feed for ads, an analytics dashboard and an API consumed by a bank's car-financing app.",
-      es: "Autos nuevos y usados solo de socios verificados de ASCOMA. Importación de stock desde los sistemas de cada concesionario, feed de catálogo para anuncios en Meta, dashboard de analytics y una API que consume la app de financiación de un banco.",
-      de: "Neu- und Gebrauchtwagen ausschließlich von verifizierten ASCOMA-Mitgliedern. Bestandsimport aus Händlersystemen, Meta-Katalogfeed für Anzeigen, Analytics-Dashboard und eine API für die Autofinanzierungs-App einer Bank.",
-      pt: "Carros novos e usados apenas de associados verificados da ASCOMA. Importação de estoque dos sistemas das concessionárias, feed de catálogo para anúncios na Meta, dashboard de analytics e uma API usada pelo app de financiamento de um banco.",
-    },
-    points: {
-      en: ["Automatic stock sync from dealer platforms", "Integration with a bank's financing app", "Meta catalog for dynamic ads"],
-      es: ["Sincronización automática de stock", "Integración con la app de financiación de un banco", "Catálogo de Meta para anuncios dinámicos"],
-      de: ["Automatischer Bestandsabgleich", "Integration in die Finanzierungs-App einer Bank", "Meta-Katalog für dynamische Anzeigen"],
-      pt: ["Sincronização automática de estoque", "Integração com o app de financiamento de um banco", "Catálogo da Meta para anúncios dinâmicos"],
-    },
-    url: "https://buscars.uy",
-    image: buscars,
   },
   {
     slug: "danone",
@@ -163,10 +163,10 @@ export const CASES: Case[] = [
       pt: "Loja de pré-venda com reserva de estoque em tempo real",
     },
     summary: {
-      en: "Accessories for the newest electric car models, with stock reservations, back office, email confirmations and backups every 15 minutes.",
-      es: "Accesorios para los últimos modelos de autos eléctricos, con reserva de stock, back office, confirmación por mail y respaldos cada 15 minutos.",
-      de: "Zubehör für die neuesten Elektroauto-Modelle, mit Bestandsreservierung, Backoffice, E-Mail-Bestätigung und Backups alle 15 Minuten.",
-      pt: "Acessórios para os modelos mais novos de carros elétricos, com reserva de estoque, back office, confirmação por e-mail e backups a cada 15 minutos.",
+      en: "Accessories for the newest electric car models, with stock reservations, back office, email confirmations and backups every 15 minutes. An independent store, not affiliated with Tesla, Inc.",
+      es: "Accesorios para los últimos modelos de autos eléctricos, con reserva de stock, back office, confirmación por mail y respaldos cada 15 minutos. Tienda independiente, sin relación con Tesla, Inc.",
+      de: "Zubehör für die neuesten Elektroauto-Modelle, mit Bestandsreservierung, Backoffice, E-Mail-Bestätigung und Backups alle 15 Minuten. Unabhängiger Shop, keine Verbindung zu Tesla, Inc.",
+      pt: "Acessórios para os modelos mais novos de carros elétricos, com reserva de estoque, back office, confirmação por e-mail e backups a cada 15 minutos. Loja independente, sem relação com a Tesla, Inc.",
     },
     points: { en: [], es: [], de: [], pt: [] },
     url: "https://teslaaccesorios.com.uy",
@@ -183,16 +183,6 @@ export interface Product {
 
 export const PRODUCTS: Product[] = [
   {
-    name: "Nexo",
-    tagline: {
-      en: "Bank reconciliation, automated. Hours of accounting work, done in seconds.",
-      es: "Conciliación bancaria automática. Horas de trabajo contable, resueltas en segundos.",
-      de: "Automatischer Bankabgleich. Stunden an Buchhaltung, in Sekunden erledigt.",
-      pt: "Conciliação bancária automática. Horas de trabalho contábil, resolvidas em segundos.",
-    },
-    url: "https://nexo.infinicosoftware.com",
-  },
-  {
     name: "Oktopus",
     tagline: {
       en: "The sales CRM for car dealers. Leads from ads straight to WhatsApp, with follow-up built in.",
@@ -203,24 +193,14 @@ export const PRODUCTS: Product[] = [
     logo: oktopusLogo,
   },
   {
-    name: "OpenBook",
+    name: "Nexo",
     tagline: {
-      en: "Online booking for salons and barbershops. Reminders, reviews and calendar sync.",
-      es: "Reservas online para peluquerías y barberías. Recordatorios, reseñas y calendario sincronizado.",
-      de: "Online-Buchung für Salons und Barbershops. Erinnerungen, Bewertungen, Kalender-Sync.",
-      pt: "Agendamento online para salões e barbearias. Lembretes, avaliações e agenda sincronizada.",
+      en: "Automatic bank reconciliation. Bank movements are matched against your books on their own.",
+      es: "Conciliación bancaria automática. Los movimientos del banco se cruzan solos con tu contabilidad.",
+      de: "Automatischer Bankabgleich. Bankbewegungen werden von selbst mit Ihrer Buchhaltung abgeglichen.",
+      pt: "Conciliação bancária automática. Os movimentos do banco são cruzados sozinhos com sua contabilidade.",
     },
-    url: "https://openbook.infinicosoftware.com",
-  },
-  {
-    name: "InfiniQR",
-    tagline: {
-      en: "Dynamic QR codes. Change the destination anytime, without reprinting.",
-      es: "Códigos QR dinámicos. Cambiá el destino cuando quieras, sin reimprimir.",
-      de: "Dynamische QR-Codes. Ziel jederzeit ändern, ohne neu zu drucken.",
-      pt: "QR codes dinâmicos. Mude o destino quando quiser, sem reimprimir.",
-    },
-    url: "https://qr.infinicosoftware.com",
+    url: "https://nexo.infinicosoftware.com",
   },
 ];
 

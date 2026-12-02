@@ -21,13 +21,14 @@ const en = {
     contact: "Contact",
     cta: "Let's talk",
     menu: "Menu",
+    close: "Close menu",
     language: "Language",
   },
   hero: {
     eyebrow: "Software studio · Montevideo",
     title1: "You grow the business.",
     title2: "We take care of the systems.",
-    sub: "We specialize in understanding how each business really works. We design, build and run the software yours needs: a solid pillar, so you can keep growing.",
+    sub: "We learn how your business really works and take care of its software: we design it, build it and run it. For companies that already sell and can't afford systems that fail.",
     cta1: "Start a project",
     cta2: "See our work",
     loaded: "This page loaded in",
@@ -39,7 +40,7 @@ const en = {
     items: [
       { title: "We understand your business", text: "Before any code, we learn how you sell, operate and decide. AI can write a function; it can't tell you which system your company actually needs." },
       { title: "We take care of it", text: "We don't hand over code and disappear. We run what we build: monitoring, backups, improvements. When something matters, you talk to a founder — not a ticket queue." },
-      { title: "Proven when it counts", text: "Live events, launch days, sales peaks. We test our systems under real load before your first customer ever touches them." },
+      { title: "Proven when it counts", text: "Live events, launch days, sales peaks. We simulate real load on our systems before your first customer ever touches them." },
     ],
   },
   speed: {
@@ -47,7 +48,7 @@ const en = {
     title: "Proof, not promises.",
     sub: "And yes — everything we build is fast. Speed isn't our pitch. It's the standard.",
     stats: [
-      { value: "727", unit: "req/s", label: "sustained in production load tests, with zero server errors" },
+      { value: "0", unit: "errors", label: "with 727 requests per second in the load tests of a test-drive platform" },
       { value: "7", unit: "min", label: "from a price change in the catalog to the live website, automatically" },
       { value: "280+", unit: "", label: "people using our system at the same time, live, at a brand event — without a single failure" },
     ],
@@ -58,7 +59,7 @@ const en = {
     items: [
       {
         title: "Websites & platforms",
-        text: "Corporate sites, marketplaces and online stores that load instantly and convert. Your team edits the content; nobody waits for a developer.",
+        text: "Corporate sites, marketplaces and online stores that load instantly and are built to bring in inquiries. Your team edits the content; nobody waits for a developer.",
       },
       {
         title: "Products & SaaS",
@@ -83,7 +84,7 @@ const en = {
   products: {
     eyebrow: "Our products",
     title: "We don't only build for others. We build our own.",
-    sub: "Products designed, launched and operated by Infinico.",
+    sub: "Software we designed and run ourselves, built from what we learned working with our clients.",
   },
   process: {
     eyebrow: "How we work",
@@ -102,11 +103,13 @@ const en = {
   },
   contact: {
     eyebrow: "Contact",
-    title1: "Have something",
-    title2: "ambitious in mind?",
-    sub: "Tell us what you need. Martin answers personally.",
-    email: "Write an email",
-    whatsapp: "WhatsApp",
+    title1: "What system is",
+    title2: "holding you back today?",
+    sub: "Tell us in two lines. Martin replies personally, with concrete questions or a diagnosis proposal.",
+    email: "Write to Martin",
+    whatsapp: "Book 30 minutes on WhatsApp",
+    mailSubject: "Project inquiry",
+    waText: "Hi Martin, I'd like to book 30 minutes to talk about a system for my business.",
   },
   footer: {
     tagline: "Infinite quality, no limits.",
@@ -130,13 +133,14 @@ const es: Dict = {
     contact: "Contacto",
     cta: "Hablemos",
     menu: "Menú",
+    close: "Cerrar menú",
     language: "Idioma",
   },
   hero: {
     eyebrow: "Estudio de software · Montevideo",
     title1: "Vos hacé crecer tu negocio.",
     title2: "De los sistemas nos encargamos nosotros.",
-    sub: "Somos expertos en entender cómo funciona cada negocio. Diseñamos, construimos y operamos el software que el tuyo necesita: un pilar firme para que sigas creciendo.",
+    sub: "Entendemos cómo funciona tu negocio y nos hacemos cargo de su software: lo diseñamos, lo construimos y lo operamos. Para empresas que ya venden y no pueden permitirse que sus sistemas fallen.",
     cta1: "Empezar un proyecto",
     cta2: "Ver proyectos",
     loaded: "Esta página cargó en",
@@ -148,7 +152,7 @@ const es: Dict = {
     items: [
       { title: "Entendemos tu negocio", text: "Antes de escribir código, aprendemos cómo vendés, operás y decidís. La IA puede escribir una función; no puede decirte qué sistema necesita tu empresa." },
       { title: "Nos hacemos cargo", text: "No entregamos código y desaparecemos. Operamos lo que construimos: monitoreo, respaldos, mejoras. Cuando algo importa, hablás con un fundador, no con una fila de tickets." },
-      { title: "Probado cuando importa", text: "Eventos en vivo, lanzamientos, picos de venta. Probamos nuestros sistemas bajo carga real antes de que los toque tu primer cliente." },
+      { title: "Probado cuando importa", text: "Eventos en vivo, lanzamientos, picos de venta. Simulamos carga real sobre nuestros sistemas antes de que los toque tu primer cliente." },
     ],
   },
   speed: {
@@ -156,7 +160,7 @@ const es: Dict = {
     title: "Pruebas, no promesas.",
     sub: "Y sí: todo lo que hacemos es rápido. La velocidad no es nuestro argumento. Es el estándar.",
     stats: [
-      { value: "727", unit: "req/s", label: "sostenidos en pruebas de carga en producción, sin un solo error" },
+      { value: "0", unit: "errores", label: "con 727 pedidos por segundo en las pruebas de carga de una plataforma de test drive" },
       { value: "7", unit: "min", label: "desde un cambio de precio en el catálogo hasta el sitio publicado, automático" },
       { value: "280+", unit: "", label: "personas usando nuestro sistema al mismo tiempo, en vivo, en un evento de marca — sin una sola falla" },
     ],
@@ -167,7 +171,7 @@ const es: Dict = {
     items: [
       {
         title: "Sitios y plataformas",
-        text: "Sitios corporativos, marketplaces y tiendas online que cargan al instante y convierten. Tu equipo edita el contenido; nadie espera a un programador.",
+        text: "Sitios corporativos, marketplaces y tiendas online que cargan al instante y están pensados para generar consultas. Tu equipo edita el contenido; nadie espera a un programador.",
       },
       {
         title: "Productos y SaaS",
@@ -192,7 +196,7 @@ const es: Dict = {
   products: {
     eyebrow: "Productos propios",
     title: "No solo construimos para otros. También creamos los nuestros.",
-    sub: "Productos diseñados, lanzados y operados por Infinico.",
+    sub: "Software que diseñamos y operamos nosotros, nacido de lo que aprendimos trabajando con nuestros clientes.",
   },
   process: {
     eyebrow: "Cómo trabajamos",
@@ -211,11 +215,13 @@ const es: Dict = {
   },
   contact: {
     eyebrow: "Contacto",
-    title1: "¿Tenés algo",
-    title2: "ambicioso en mente?",
-    sub: "Contanos qué necesitás. Martin responde personalmente.",
-    email: "Escribir un mail",
-    whatsapp: "WhatsApp",
+    title1: "¿Qué sistema",
+    title2: "te está frenando hoy?",
+    sub: "Contanos en dos líneas. Martin te responde en persona, con preguntas concretas o una propuesta de diagnóstico.",
+    email: "Escribirle a Martin",
+    whatsapp: "Agendar 30 min por WhatsApp",
+    mailSubject: "Consulta por un proyecto",
+    waText: "Hola Martin, quiero agendar 30 minutos para hablar de un sistema para mi negocio.",
   },
   footer: {
     tagline: "Calidad infinita, sin límites.",
@@ -237,13 +243,14 @@ const de: Dict = {
     contact: "Kontakt",
     cta: "Kontakt aufnehmen",
     menu: "Menü",
+    close: "Menü schließen",
     language: "Sprache",
   },
   hero: {
     eyebrow: "Software-Studio · Montevideo",
     title1: "Sie lassen Ihr Geschäft wachsen.",
     title2: "Um die Systeme kümmern wir uns.",
-    sub: "Wir sind darauf spezialisiert zu verstehen, wie jedes Unternehmen wirklich funktioniert. Wir entwerfen, entwickeln und betreiben die Software, die Ihres braucht: ein stabiles Fundament, damit Sie weiter wachsen.",
+    sub: "Wir verstehen, wie Ihr Unternehmen wirklich funktioniert, und kümmern uns um seine Software: Wir entwerfen, entwickeln und betreiben sie. Für Unternehmen, die bereits verkaufen und sich keine Systemausfälle leisten können.",
     cta1: "Projekt starten",
     cta2: "Projekte ansehen",
     loaded: "Diese Seite lud in",
@@ -255,7 +262,7 @@ const de: Dict = {
     items: [
       { title: "Wir verstehen Ihr Geschäft", text: "Bevor wir Code schreiben, lernen wir, wie Sie verkaufen, arbeiten und entscheiden. KI kann eine Funktion schreiben; sie kann Ihnen nicht sagen, welches System Ihr Unternehmen braucht." },
       { title: "Wir kümmern uns darum", text: "Wir liefern keinen Code ab und verschwinden. Wir betreiben, was wir bauen: Monitoring, Backups, Weiterentwicklung. Wenn es darauf ankommt, sprechen Sie mit einem Gründer — nicht mit einem Ticketsystem." },
-      { title: "Bewährt, wenn es zählt", text: "Live-Events, Launch-Tage, Verkaufsspitzen. Wir testen unsere Systeme unter echter Last, bevor Ihr erster Kunde sie nutzt." },
+      { title: "Bewährt, wenn es zählt", text: "Live-Events, Launch-Tage, Verkaufsspitzen. Wir simulieren echte Last auf unseren Systemen, bevor Ihr erster Kunde sie nutzt." },
     ],
   },
   speed: {
@@ -263,7 +270,7 @@ const de: Dict = {
     title: "Beweise statt Versprechen.",
     sub: "Und ja: Alles, was wir bauen, ist schnell. Geschwindigkeit ist nicht unser Argument. Sie ist der Standard.",
     stats: [
-      { value: "727", unit: "req/s", label: "in Produktions-Lasttests gehalten, ohne einen einzigen Serverfehler" },
+      { value: "0", unit: "Fehler", label: "bei 727 Anfragen pro Sekunde in den Lasttests einer Probefahrt-Plattform" },
       { value: "7", unit: "Min.", label: "von einer Preisänderung im Katalog bis zur Live-Website, automatisch" },
       { value: "280+", unit: "", label: "Menschen nutzten unser System gleichzeitig, live bei einem Markenevent — ohne einen einzigen Ausfall" },
     ],
@@ -274,7 +281,7 @@ const de: Dict = {
     items: [
       {
         title: "Websites & Plattformen",
-        text: "Unternehmensseiten, Marktplätze und Online-Shops, die sofort laden und konvertieren. Ihr Team pflegt die Inhalte selbst.",
+        text: "Unternehmensseiten, Marktplätze und Online-Shops, die sofort laden und darauf ausgelegt sind, Anfragen zu bringen. Ihr Team pflegt die Inhalte selbst.",
       },
       {
         title: "Produkte & SaaS",
@@ -299,7 +306,7 @@ const de: Dict = {
   products: {
     eyebrow: "Eigene Produkte",
     title: "Wir bauen nicht nur für andere. Wir bauen auch unsere eigenen.",
-    sub: "Produkte, die Infinico entwickelt, eingeführt und betreibt.",
+    sub: "Software, die wir selbst entwickeln und betreiben, entstanden aus der Arbeit mit unseren Kunden.",
   },
   process: {
     eyebrow: "Arbeitsweise",
@@ -318,11 +325,13 @@ const de: Dict = {
   },
   contact: {
     eyebrow: "Kontakt",
-    title1: "Haben Sie etwas",
-    title2: "Großes vor?",
-    sub: "Erzählen Sie uns, was Sie brauchen. Martin antwortet persönlich.",
-    email: "E-Mail schreiben",
-    whatsapp: "WhatsApp",
+    title1: "Welches System",
+    title2: "bremst Sie heute aus?",
+    sub: "Beschreiben Sie es in zwei Zeilen. Martin antwortet persönlich, mit konkreten Fragen oder einem Vorschlag für eine Analyse.",
+    email: "Martin schreiben",
+    whatsapp: "30 Minuten per WhatsApp buchen",
+    mailSubject: "Projektanfrage",
+    waText: "Hallo Martin, ich möchte 30 Minuten buchen, um über ein System für mein Unternehmen zu sprechen.",
   },
   footer: {
     tagline: "Unendliche Qualität, ohne Grenzen.",
@@ -344,13 +353,14 @@ const pt: Dict = {
     contact: "Contato",
     cta: "Vamos conversar",
     menu: "Menu",
+    close: "Fechar menu",
     language: "Idioma",
   },
   hero: {
     eyebrow: "Estúdio de software · Montevidéu",
     title1: "Você faz seu negócio crescer.",
     title2: "Dos sistemas, cuidamos nós.",
-    sub: "Somos especialistas em entender como cada negócio realmente funciona. Projetamos, desenvolvemos e operamos o software de que o seu precisa: um pilar firme para você seguir crescendo.",
+    sub: "Entendemos como seu negócio realmente funciona e cuidamos do software dele: projetamos, desenvolvemos e operamos. Para empresas que já vendem e não podem se dar ao luxo de ter sistemas que falham.",
     cta1: "Começar um projeto",
     cta2: "Ver projetos",
     loaded: "Esta página carregou em",
@@ -362,7 +372,7 @@ const pt: Dict = {
     items: [
       { title: "Entendemos seu negócio", text: "Antes de escrever código, aprendemos como você vende, opera e decide. A IA escreve uma função; não diz qual sistema sua empresa precisa." },
       { title: "Cuidamos de tudo", text: "Não entregamos código e sumimos. Operamos o que construímos: monitoramento, backups, melhorias. Quando algo importa, você fala com um fundador, não com uma fila de tickets." },
-      { title: "Comprovado quando importa", text: "Eventos ao vivo, lançamentos, picos de vendas. Testamos nossos sistemas sob carga real antes que seu primeiro cliente os use." },
+      { title: "Comprovado quando importa", text: "Eventos ao vivo, lançamentos, picos de vendas. Simulamos carga real em nossos sistemas antes que seu primeiro cliente os use." },
     ],
   },
   speed: {
@@ -370,7 +380,7 @@ const pt: Dict = {
     title: "Provas, não promessas.",
     sub: "E sim: tudo o que fazemos é rápido. Velocidade não é nosso argumento. É o padrão.",
     stats: [
-      { value: "727", unit: "req/s", label: "sustentadas em testes de carga em produção, sem nenhum erro" },
+      { value: "0", unit: "erros", label: "com 727 requisições por segundo nos testes de carga de uma plataforma de test drive" },
       { value: "7", unit: "min", label: "de uma mudança de preço no catálogo até o site publicado, automaticamente" },
       { value: "280+", unit: "", label: "pessoas usando nosso sistema ao mesmo tempo, ao vivo, em um evento de marca — sem nenhuma falha" },
     ],
@@ -381,7 +391,7 @@ const pt: Dict = {
     items: [
       {
         title: "Sites e plataformas",
-        text: "Sites corporativos, marketplaces e lojas online que carregam na hora e convertem. Sua equipe edita o conteúdo sem depender de programador.",
+        text: "Sites corporativos, marketplaces e lojas online que carregam na hora e são pensados para gerar contatos. Sua equipe edita o conteúdo sem depender de programador.",
       },
       {
         title: "Produtos e SaaS",
@@ -406,7 +416,7 @@ const pt: Dict = {
   products: {
     eyebrow: "Produtos próprios",
     title: "Não construímos só para outros. Também criamos os nossos.",
-    sub: "Produtos projetados, lançados e operados pela Infinico.",
+    sub: "Software que projetamos e operamos nós mesmos, nascido do que aprendemos trabalhando com nossos clientes.",
   },
   process: {
     eyebrow: "Como trabalhamos",
@@ -425,11 +435,13 @@ const pt: Dict = {
   },
   contact: {
     eyebrow: "Contato",
-    title1: "Tem algo",
-    title2: "ambicioso em mente?",
-    sub: "Conte o que você precisa. Martin responde pessoalmente.",
-    email: "Enviar um e-mail",
-    whatsapp: "WhatsApp",
+    title1: "Qual sistema",
+    title2: "está travando você hoje?",
+    sub: "Conte em duas linhas. Martin responde pessoalmente, com perguntas concretas ou uma proposta de diagnóstico.",
+    email: "Escrever para Martin",
+    whatsapp: "Agendar 30 min pelo WhatsApp",
+    mailSubject: "Consulta sobre um projeto",
+    waText: "Olá Martin, quero agendar 30 minutos para falar sobre um sistema para minha empresa.",
   },
   footer: {
     tagline: "Qualidade infinita, sem limites.",

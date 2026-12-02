@@ -283,9 +283,10 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
         </h2>
         <p class="lead">{t.contact.sub}</p>
         <div class="actions">
-          <a class="btn btn-primary" href={`mailto:${COMPANY.email}`}>{COMPANY.email} <span class="arrow">→</span></a>
-          <a class="btn btn-ghost" href={`https://wa.me/${COMPANY.whatsapp}`} target="_blank" rel="noopener">{t.contact.whatsapp}</a>
+          <a class="btn btn-primary" href={`https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(t.contact.waText)}`} target="_blank" rel="noopener">{t.contact.whatsapp} <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(t.contact.mailSubject)}`}>{t.contact.email}</a>
         </div>
+        <p class="mail-note"><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p>
       </div>
     </section>
   </main>
@@ -303,10 +304,10 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
     const el = document.getElementById("load-time");
     if (!el) return;
     if (!ms || ms > 1500) {
-      el.closest<HTMLElement>(".loaded")!.style.visibility = "hidden";
       return;
     }
     el.textContent = ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(2)} s`;
+    el.closest<HTMLElement>(".loaded")!.classList.add("on");
   };
   if (document.readyState === "complete") setTimeout(show, 0);
   else addEventListener("load", () => setTimeout(show, 0));
@@ -365,11 +366,15 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
     gap: 0.75rem;
   }
   .loaded {
+    visibility: hidden;
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
     font-size: 0.8rem;
     color: var(--muted);
+  }
+  .loaded.on {
+    visibility: visible;
   }
   .loaded strong {
     color: #fff;
@@ -750,7 +755,7 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
     .products { grid-template-columns: repeat(2, 1fr); }
   }
   @media (min-width: 1100px) {
-    .products { grid-template-columns: repeat(4, 1fr); }
+    .products { grid-template-columns: repeat(2, 1fr); }
   }
 
   /* ---------- PROCESS ---------- */
@@ -827,8 +832,14 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
     line-height: 1.02;
     letter-spacing: -0.05em;
   }
+  .contact-title .grad-text {
+    display: inline-block;
+    text-wrap: balance;
+  }
   .contact .lead { margin-inline: auto; }
   .contact .actions { justify-content: center; }
+  .mail-note { margin-top: 1.25rem; font-size: 0.85rem; color: var(--muted); }
+  .mail-note a:hover { color: var(--text); }
   @media (max-width: 479px) {
     .contact .btn { width: 100%; }
   }
