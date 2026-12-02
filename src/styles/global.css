@@ -121,15 +121,6 @@ p {
   text-transform: uppercase;
   color: var(--muted);
 }
-.eyebrow::before {
-  content: "";
-  display: inline-block;
-  width: 1.5rem;
-  height: 1px;
-  margin-right: 0.75rem;
-  vertical-align: middle;
-  background: var(--grad);
-}
 .h-section {
   font-weight: 300;
   font-size: clamp(2.1rem, 5.2vw, 4rem);
