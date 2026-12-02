@@ -5,7 +5,7 @@ import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import { LANGS, COMPANY, PROFILES, type Lang } from "../../data/site";
 import { UI } from "../../i18n/ui";
-import { CASES, PRODUCTS, CLIENT_NAMES } from "../../data/projects";
+import { CASES, PRODUCTS, CLIENT_LOGOS } from "../../data/projects";
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -52,7 +52,11 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
         <div class="track">
           {[0, 1].map((k) => (
             <ul aria-hidden={k === 1 ? "true" : undefined}>
-              {CLIENT_NAMES.map((n) => <li>{n}</li>)}
+              {CLIENT_LOGOS.map((c) => (
+                <li>
+                  <Image src={c.src} alt={k === 1 ? "" : c.name} height={c.h * 2} style={`height:${c.h}px`} loading="lazy" decoding="async" />
+                </li>
+              ))}
             </ul>
           ))}
         </div>
@@ -333,10 +337,15 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
   .hero-title .line {
     display: block;
     overflow: hidden;
-    padding-bottom: 0.08em;
+    /* Room for descenders (g, p, y) inside the reveal mask. */
+    padding-bottom: 0.2em;
+    margin-bottom: -0.2em;
   }
   .hero-title .line > span {
     display: inline-block;
+    text-wrap: balance;
+    padding-bottom: 0.2em;
+    margin-bottom: -0.2em;
     animation: rise 1.2s var(--ease) both;
     animation-delay: var(--d);
   }
@@ -452,13 +461,26 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
     margin: 0;
     list-style: none;
   }
+  .track ul {
+    align-items: center;
+  }
   .track li {
-    font-size: clamp(1.25rem, 2.6vw, 1.9rem);
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    color: rgb(255 255 255 / 0.42);
-    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    height: 3.5rem;
     padding-bottom: 1.5rem;
+    box-sizing: content-box;
+  }
+  /* Real client logos, shown as one white monochrome set so the strip reads calm and premium. */
+  .track img {
+    width: auto;
+    max-width: none;
+    filter: brightness(0) invert(1);
+    opacity: 0.6;
+    transition: opacity 0.4s;
+  }
+  .track li:hover img {
+    opacity: 1;
   }
   @keyframes marquee { to { transform: translateX(-50%); } }
 

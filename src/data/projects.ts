@@ -4,6 +4,11 @@ import usados from "../assets/work/usados.png";
 import buscars from "../assets/work/buscars.png";
 import oktopusLogo from "../assets/products/oktopus.svg?raw";
 import one from "../assets/work/one.png";
+import logoWB from "../assets/clients/werner-bernheim.svg";
+import logoAscoma from "../assets/clients/ascoma.png";
+import logoBuscars from "../assets/clients/buscars.png";
+import logoDanone from "../assets/clients/danone.png";
+import logoOne from "../assets/clients/on-e.png";
 
 type L<T = string> = Record<Lang, T>;
 
@@ -148,24 +153,6 @@ export const CASES: Case[] = [
     image: one,
   },
   {
-    slug: "sellanes",
-    client: "Sellanes",
-    industry: { en: "Logistics · Trucking", es: "Logística · Transporte", de: "Logistik · Transport", pt: "Logística · Transporte" },
-    title: {
-      en: "Freight quoting and fleet management",
-      es: "Cotizador de fletes y gestión de flota",
-      de: "Frachtkalkulation und Flottenmanagement",
-      pt: "Cotação de fretes e gestão de frota",
-    },
-    summary: {
-      en: "Exact cost per trip across two countries — fuel, wages, tolls, wear, insurance and empty legs — with sensitivity analysis and GPS fleet sync.",
-      es: "Costo exacto por viaje en dos países — combustible, sueldos, peajes, desgaste, seguros y tramos vacíos — con análisis de sensibilidad y sincronización GPS de la flota.",
-      de: "Exakte Kosten pro Fahrt über zwei Länder — Kraftstoff, Löhne, Maut, Verschleiß, Versicherung und Leerfahrten — mit Sensitivitätsanalyse und GPS-Anbindung der Flotte.",
-      pt: "Custo exato por viagem em dois países — combustível, salários, pedágios, desgaste, seguros e trechos vazios — com análise de sensibilidade e sincronização GPS da frota.",
-    },
-    points: { en: [], es: [], de: [], pt: [] },
-  },
-  {
     slug: "tesla-accesorios",
     client: "Tesla Accesorios UY",
     industry: { en: "E-commerce · Pre-sale", es: "E-commerce · Preventa", de: "E-Commerce · Vorverkauf", pt: "E-commerce · Pré-venda" },
@@ -237,4 +224,11 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
-export const CLIENT_NAMES = ["Werner Bernheim", "ASCOMA", "BUSCARS", "Danone", "Rúbrica", "Sellanes", "on-e"];
+/** Client logos for the "Trusted by" strip. `h` = display height in px (optical balance). */
+export const CLIENT_LOGOS: { name: string; src: ImageMetadata; h: number }[] = [
+  { name: "Werner Bernheim", src: logoWB, h: 22 },
+  { name: "ASCOMA", src: logoAscoma, h: 44 },
+  { name: "BUSCARS", src: logoBuscars, h: 26 },
+  { name: "Danone", src: logoDanone, h: 40 },
+  { name: "on-e", src: logoOne, h: 28 },
+];

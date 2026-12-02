@@ -135,6 +135,10 @@ p {
   text-wrap: pretty;
 }
 .grad-text {
+  /* Extend the painted box so descenders are never cut by background-clip. */
+  padding-bottom: 0.14em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   background: var(--grad);
   -webkit-background-clip: text;
   background-clip: text;
