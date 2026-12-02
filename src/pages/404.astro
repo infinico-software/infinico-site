@@ -3,6 +3,10 @@ import Base from "../layouts/Base.astro";
 import Logo from "../components/Logo.astro";
 ---
 <Base lang="en" title="Page not found · Infinico Software" description="Page not found." alternates={false} noindex>
+  <script is:inline>
+    // Unknown QR slugs (printed codes) land on contact instead of a 404.
+    if (/^\/qr\//.test(location.pathname)) location.replace("/en/#contact");
+  </script>
   <main class="nf">
     <Logo size="2rem" href="/" />
     <h1>404</h1>

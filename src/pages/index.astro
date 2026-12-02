@@ -1,6 +1,5 @@
 ---
-// "/" — on Vercel the edge middleware redirects before this file is served.
-// This page is the fallback (local preview, other hosts): pick language in the browser.
+// "/" — pick the language in the browser: saved choice (lang cookie) > browser language > English.
 import { LANGS, COMPANY } from "../data/site";
 import { LANG_NAMES } from "../i18n/ui";
 ---
