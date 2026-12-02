@@ -125,7 +125,7 @@ export const CASES: Case[] = [
       de: ["Jede Guthabenbewegung lückenlos protokolliert", "Backup jede Minute auf einen zweiten Server", "Standby-Server jederzeit bereit"],
       pt: ["Cada movimento de créditos fica registrado", "Backup a cada minuto em um segundo servidor", "Servidor reserva pronto para assumir"],
     },
-    metric: { value: "282", label: { en: "QR identities", es: "identidades QR", de: "QR-Identitäten", pt: "identidades QR" } },
+    metric: { value: "280+", label: { en: "people live, zero failures", es: "personas en vivo, cero fallas", de: "Menschen live, null Ausfälle", pt: "pessoas ao vivo, zero falhas" } },
   },
   {
     slug: "on-e",

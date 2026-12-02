@@ -40,7 +40,7 @@ const en = {
     stats: [
       { value: "727", unit: "req/s", label: "sustained in production load tests, with zero server errors" },
       { value: "7", unit: "min", label: "from a price change in the catalog to the live website, automatically" },
-      { value: "282", unit: "", label: "personal QR identities running a live brand event without a single failure" },
+      { value: "280+", unit: "", label: "people using our system at the same time, live, at a brand event — without a single failure" },
     ],
   },
   services: {
@@ -140,7 +140,7 @@ const es: Dict = {
     stats: [
       { value: "727", unit: "req/s", label: "sostenidos en pruebas de carga en producción, sin un solo error" },
       { value: "7", unit: "min", label: "desde un cambio de precio en el catálogo hasta el sitio publicado, automático" },
-      { value: "282", unit: "", label: "identidades QR personales operando un evento de marca en vivo, sin fallas" },
+      { value: "280+", unit: "", label: "personas usando nuestro sistema al mismo tiempo, en vivo, en un evento de marca — sin una sola falla" },
     ],
   },
   services: {
@@ -238,7 +238,7 @@ const de: Dict = {
     stats: [
       { value: "727", unit: "req/s", label: "in Produktions-Lasttests gehalten, ohne einen einzigen Serverfehler" },
       { value: "7", unit: "Min.", label: "von einer Preisänderung im Katalog bis zur Live-Website, automatisch" },
-      { value: "282", unit: "", label: "persönliche QR-Identitäten bei einem Live-Markenevent, ohne Ausfall" },
+      { value: "280+", unit: "", label: "Menschen nutzten unser System gleichzeitig, live bei einem Markenevent — ohne einen einzigen Ausfall" },
     ],
   },
   services: {
@@ -336,7 +336,7 @@ const pt: Dict = {
     stats: [
       { value: "727", unit: "req/s", label: "sustentadas em testes de carga em produção, sem nenhum erro" },
       { value: "7", unit: "min", label: "de uma mudança de preço no catálogo até o site publicado, automaticamente" },
-      { value: "282", unit: "", label: "identidades QR pessoais operando um evento de marca ao vivo, sem falhas" },
+      { value: "280+", unit: "", label: "pessoas usando nosso sistema ao mesmo tempo, ao vivo, em um evento de marca — sem nenhuma falha" },
     ],
   },
   services: {
