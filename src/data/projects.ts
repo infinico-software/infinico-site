@@ -2,7 +2,7 @@ import type { ImageMetadata } from "astro";
 import type { Lang } from "./site";
 import usados from "../assets/work/usados.png";
 import buscars from "../assets/work/buscars.png";
-import motortech from "../assets/work/motortech.png";
+import oktopusLogo from "../assets/products/oktopus.svg?raw";
 import one from "../assets/work/one.png";
 
 type L<T = string> = Record<Lang, T>;
@@ -190,7 +190,8 @@ export interface Product {
   name: string;
   tagline: L;
   url?: string;
-  image?: ImageMetadata;
+  /** Inline SVG markup of the product mark. */
+  logo?: string;
 }
 
 export const PRODUCTS: Product[] = [
@@ -205,14 +206,14 @@ export const PRODUCTS: Product[] = [
     url: "https://nexo.infinicosoftware.com",
   },
   {
-    name: "MotorTech CRM",
+    name: "Oktopus",
     tagline: {
       en: "The sales CRM for car dealers. Leads from ads straight to WhatsApp, with follow-up built in.",
       es: "El CRM de ventas para concesionarios. Leads de anuncios directo a WhatsApp, con seguimiento incluido.",
       de: "Das Vertriebs-CRM für Autohäuser. Leads aus Anzeigen direkt zu WhatsApp, mit Nachverfolgung.",
       pt: "O CRM de vendas para concessionárias. Leads de anúncios direto no WhatsApp, com acompanhamento.",
     },
-    image: motortech,
+    logo: oktopusLogo,
   },
   {
     name: "OpenBook",

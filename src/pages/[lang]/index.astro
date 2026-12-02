@@ -6,8 +6,6 @@ import Footer from "../../components/Footer.astro";
 import { LANGS, COMPANY, PROFILES, type Lang } from "../../data/site";
 import { UI } from "../../i18n/ui";
 import { CASES, PRODUCTS, CLIENT_NAMES } from "../../data/projects";
-import martinImg from "../../assets/team/martin.jpg";
-import felipeImg from "../../assets/team/felipe.jpg";
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -17,10 +15,7 @@ const lang = Astro.params.lang as Lang;
 const t = UI[lang];
 const featured = CASES.filter((c) => c.feature);
 const others = CASES.filter((c) => !c.feature);
-const team = [
-  { p: PROFILES.martin, img: martinImg },
-  { p: PROFILES.felipe, img: felipeImg },
-];
+const team = [{ p: PROFILES.martin }, { p: PROFILES.felipe }];
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
 ---
@@ -192,7 +187,10 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
           {
             PRODUCTS.map((p, i) => (
               <article class="card prod" data-reveal style={`--d:${i * 90}ms`}>
-                <h3>{p.name}<span class="dot">.</span></h3>
+                <h3>
+                  {p.logo && <span class="plogo" aria-hidden="true" set:html={p.logo} />}
+                  <span>{p.name}<span class="dot">.</span></span>
+                </h3>
                 <p class="muted">{p.tagline[lang]}</p>
                 {p.url && (
                   <a class="link" href={p.url} target="_blank" rel="noopener">
@@ -237,9 +235,9 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
         </div>
         <div class="people">
           {
-            team.map(({ p, img }, i) => (
-              <a class="person" href={`/${p.slug}`} data-reveal style={`--d:${i * 120}ms`}>
-                <Image src={img} alt={`${p.firstName} ${p.lastName}`} width={480} height={600} loading="lazy" decoding="async" />
+            team.map(({ p }, i) => (
+              <a class="person card" href={`/${p.slug}`} data-reveal style={`--d:${i * 120}ms`}>
+                <span class="initials" aria-hidden="true">{p.firstName[0]}{p.lastName[0]}</span>
                 <div>
                   <h3>{p.firstName} {p.lastName}</h3>
                   <p class="muted small">{p.role[lang]}</p>
@@ -672,6 +670,8 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
     gap: 1rem;
     min-height: 14rem;
   }
+  .plogo { display: inline-block; width: 2.1rem; height: 2.1rem; margin-right: 0.55rem; vertical-align: -0.3rem; }
+  .plogo :global(svg) { width: 100%; height: 100%; }
   .prod h3 {
     font-size: 1.9rem;
     letter-spacing: -0.04em;
@@ -720,18 +720,22 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
     gap: 1rem;
   }
   .person {
-    display: grid;
-    gap: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+    min-height: 13rem;
   }
-  .person img {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    border-radius: var(--radius);
-    filter: grayscale(1) contrast(1.05);
-    transition: filter 0.8s var(--ease), transform 0.8s var(--ease);
+  .initials {
+    font-weight: 300;
+    font-size: 2.6rem;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
-  .person:hover img { filter: grayscale(0); transform: scale(1.015); }
   .person h3 { font-size: 1.1rem; }
   @media (min-width: 1000px) {
     .team-grid { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
