@@ -1,0 +1,325 @@
+---
+import { Image, getImage } from "astro:assets";
+import Base from "../../../layouts/Base.astro";
+import Header from "../../../components/Header.astro";
+import Footer from "../../../components/Footer.astro";
+import { LANGS, COMPANY, type Lang } from "../../../data/site";
+import { UI } from "../../../i18n/ui";
+import { CASES, type Case } from "../../../data/projects";
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) =>
+    CASES.map((c, i) => ({
+      params: { lang, slug: c.slug },
+      props: { c, next: CASES[(i + 1) % CASES.length] },
+    })),
+  );
+}
+
+interface Props {
+  c: Case;
+  next: Case;
+}
+const { c, next } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const t = UI[lang];
+const base = `/${lang}/`;
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
+const pageUrl = `${COMPANY.url}/${lang}/work/${c.slug}/`;
+const title = `${c.client} — ${c.title[lang]} · ${COMPANY.name}`;
+const shot = c.image ? await getImage({ src: c.image, width: 1200, format: "jpeg", quality: 80 }) : undefined;
+const wa = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(t.contact.waText)}`;
+
+const ld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: c.title[lang],
+    headline: c.title[lang],
+    description: c.summary[lang],
+    url: pageUrl,
+    inLanguage: lang,
+    genre: c.industry[lang],
+    ...(shot ? { image: new URL(shot.src, COMPANY.url).href } : {}),
+    ...(c.url ? { sameAs: c.url } : {}),
+    creator: { "@type": "Organization", name: COMPANY.name, url: COMPANY.url },
+    about: { "@type": "Organization", name: c.client },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: COMPANY.name, item: `${COMPANY.url}/${lang}/` },
+      { "@type": "ListItem", position: 2, name: t.nav.work, item: `${COMPANY.url}/${lang}/#work` },
+      { "@type": "ListItem", position: 3, name: c.client, item: pageUrl },
+    ],
+  },
+];
+---
+
+<Base
+  lang={lang}
+  title={title}
+  description={c.summary[lang]}
+  path={`/work/${c.slug}/`}
+  image={shot?.src}
+  ogType="article"
+  ld={ld}
+>
+  <Header lang={lang} base={base} />
+
+  <main>
+    <article>
+      <header class="cs-hero">
+        <div class="aurora" aria-hidden="true"><i></i><i></i></div>
+        <div class="wrap cs-head">
+          <a class="back h-anim" href={`${base}#work`}><span aria-hidden="true">←</span> {t.work.back}</a>
+          <p class="tag h-anim" style="--d:80ms">{c.client} · {c.industry[lang]}</p>
+          <h1 class="h-anim" style="--d:160ms">{c.title[lang]}</h1>
+          <p class="lead h-anim" style="--d:260ms">{c.summary[lang]}</p>
+          {
+            (c.url || c.metric) && (
+              <div class="cs-meta h-anim" style="--d:360ms">
+                {c.metric && (
+                  <p class="metric">
+                    <span class="grad-text">{c.metric.value}</span> {c.metric.label[lang]}
+                  </p>
+                )}
+                {c.url && (
+                  <a class="btn btn-ghost" href={c.url} target="_blank" rel="noopener">
+                    {host(c.url)} <span class="arrow">↗</span>
+                  </a>
+                )}
+              </div>
+            )
+          }
+        </div>
+      </header>
+
+      {
+        c.image && (
+          <div class="wrap">
+            <div class="shot" data-reveal>
+              <div class="chrome" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                {c.url && <span>{host(c.url)}</span>}
+              </div>
+              <Image
+                src={c.image}
+                alt={c.title[lang]}
+                widths={[640, 1000, 1400]}
+                sizes="(min-width: 1240px) 1200px, 100vw"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </div>
+          </div>
+        )
+      }
+
+      {
+        c.points[lang].length > 0 && (
+          <section class="section cs-built">
+            <div class="wrap cs-grid">
+              <h2 class="h-sub" data-reveal>{t.work.built}</h2>
+              <ul class="points" data-reveal style="--d:100ms">
+                {c.points[lang].map((p) => <li>{p}</li>)}
+              </ul>
+            </div>
+          </section>
+        )
+      }
+    </article>
+
+    <section class="section cs-next">
+      <div class="wrap">
+        <a class="next card" href={`${base}work/${next.slug}/`} data-reveal>
+          <span class="eyebrow">{t.work.next}</span>
+          <span class="next-client">{next.client}</span>
+          <span class="muted">{next.title[lang]}</span>
+          <span class="arrow big" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section cs-cta">
+      <div class="aurora soft" aria-hidden="true"><i></i><i></i></div>
+      <div class="wrap cta-in" data-reveal>
+        <h2 class="h-section">{t.work.ctaTitle}</h2>
+        <p class="lead">{t.work.ctaText}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={wa} target="_blank" rel="noopener">
+            {t.contact.whatsapp} <span class="arrow">→</span>
+          </a>
+          <a class="btn btn-ghost" href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(t.contact.mailSubject)}`}>
+            {t.contact.email}
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer lang={lang} base={base} />
+</Base>
+
+<style>
+  .cs-hero {
+    position: relative;
+    padding: calc(8rem + env(safe-area-inset-top)) 0 clamp(2.5rem, 6vw, 4rem);
+    overflow: hidden;
+  }
+  .cs-head {
+    position: relative;
+    display: grid;
+    gap: 1.4rem;
+    min-width: 0;
+  }
+  .cs-head > * { min-width: 0; }
+  .back {
+    justify-self: start;
+    display: inline-flex;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    transition: color 0.25s;
+  }
+  .back:hover { color: #fff; }
+  .back span { transition: transform 0.4s var(--ease); }
+  .back:hover span { transform: translateX(-3px); }
+  .tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 {
+    font-weight: 300;
+    font-size: clamp(2.3rem, 5.4vw, 4.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+    max-width: 20ch;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  .cs-head .lead { max-width: 44rem; }
+  .cs-meta {
+    justify-self: start;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    margin-top: 0.5rem;
+  }
+  .metric { font-size: 0.9rem; color: var(--muted); }
+  .metric .grad-text { font-size: 2rem; font-weight: 300; letter-spacing: -0.03em; }
+
+  /* Hero entrance (same rhythm as the home page). */
+  .h-anim { animation: up 1s var(--ease) both; animation-delay: var(--d, 0ms); }
+  @keyframes up { from { opacity: 0; transform: translateY(18px); } }
+
+  .shot {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--line-2);
+    background: var(--bg-3);
+    box-shadow: 0 50px 140px -50px rgb(59 130 246 / 0.4), 0 0 0 1px rgb(0 0 0 / 0.4);
+  }
+  .chrome {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 2.1rem;
+    padding: 0 0.9rem;
+    background: #14181f;
+    border-bottom: 1px solid var(--line);
+  }
+  .chrome i { width: 9px; height: 9px; border-radius: 50%; background: rgb(255 255 255 / 0.14); }
+  .chrome span { margin-left: 0.75rem; font-size: 0.72rem; color: var(--dim); }
+  .shot img { width: 100%; height: auto; }
+
+  .cs-grid { display: grid; gap: 2rem; }
+  .h-sub {
+    font-weight: 300;
+    font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+  .points { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+  .points li {
+    position: relative;
+    padding: 1.1rem 0 1.1rem 1.8rem;
+    border-top: 1px solid var(--line);
+    font-size: 1.05rem;
+  }
+  .points li:last-child { border-bottom: 1px solid var(--line); }
+  .points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(1.1rem + 0.8em);
+    width: 0.9rem;
+    height: 1px;
+    background: var(--grad);
+  }
+  @media (min-width: 900px) {
+    .cs-grid { grid-template-columns: 1fr 1.6fr; gap: 4rem; }
+  }
+
+  .cs-next { padding-bottom: 0; }
+  .next {
+    position: relative;
+    display: grid;
+    gap: 0.6rem;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-2);
+    transition: border-color 0.3s, transform 0.6s var(--ease);
+  }
+  .next:hover { border-color: var(--line-2); transform: translateY(-3px); }
+  .next-client {
+    font-weight: 300;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+  .next .muted { color: var(--muted); max-width: 36rem; }
+  .arrow.big {
+    position: absolute;
+    right: clamp(1.75rem, 4vw, 3rem);
+    top: 50%;
+    translate: 0 -50%;
+    font-size: 1.8rem;
+    transition: transform 0.5s var(--ease);
+  }
+  .next:hover .arrow.big { transform: translateX(6px); }
+  @media (max-width: 599px) { .arrow.big { display: none; } }
+
+  .cs-cta { position: relative; overflow: hidden; text-align: center; }
+  .cta-in { position: relative; display: grid; gap: 1.4rem; justify-items: center; }
+  .cta-in .lead { margin-inline: auto; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+  @media (max-width: 479px) { .actions .btn { width: 100%; } }
+
+  /* Aurora glow (compact copy of the home page effect). */
+  .aurora { position: absolute; inset: 0; pointer-events: none; filter: blur(80px); opacity: 0.55; }
+  .aurora i { position: absolute; border-radius: 50%; }
+  .aurora i:nth-child(1) { width: 42vmax; height: 42vmax; left: -10vmax; top: -18vmax; background: rgb(59 130 246 / 0.35); }
+  .aurora i:nth-child(2) { width: 36vmax; height: 36vmax; right: -12vmax; top: -6vmax; background: rgb(139 92 246 / 0.3); }
+  .aurora.soft { opacity: 0.35; }
+  .aurora {
+    -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 70%, transparent);
+    mask-image: linear-gradient(transparent, #000 25%, #000 70%, transparent);
+  }
+  .cs-hero .aurora {
+    -webkit-mask-image: linear-gradient(#000 60%, transparent);
+    mask-image: linear-gradient(#000 60%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .h-anim { animation: none; }
+  }
+</style>

@@ -163,11 +163,16 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
                       {c.points[lang].map((p) => <li>{p}</li>)}
                     </ul>
                   )}
-                  {c.url && (
-                    <a class="link" href={c.url} target="_blank" rel="noopener">
-                      {t.work.visit} <span class="arrow">↗</span>
+                  <div class="case-links">
+                    <a class="btn btn-ghost" href={`/${lang}/work/${c.slug}/`}>
+                      {t.work.caseLink} <span class="arrow">→</span>
                     </a>
-                  )}
+                    {c.url && (
+                      <a class="link" href={c.url} target="_blank" rel="noopener">
+                        {t.work.visit} <span class="arrow">↗</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             ))
@@ -187,11 +192,9 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
                     <span class="grad-text">{c.metric.value}</span> {c.metric.label[lang]}
                   </p>
                 )}
-                {c.url && (
-                  <a class="link" href={c.url} target="_blank" rel="noopener">
-                    {host(c.url)} <span class="arrow">↗</span>
-                  </a>
-                )}
+                <a class="link other-link" href={`/${lang}/work/${c.slug}/`}>
+                  {t.work.caseLink} <span class="arrow">→</span>
+                </a>
               </article>
             ))
           }
@@ -716,6 +719,8 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
   }
   .other h3 { font-size: 1.5rem; }
   .other-title { font-weight: 600; font-size: 0.98rem; }
+  .other-link { margin-top: auto; }
+  .case-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 0.25rem; }
   .metric {
     font-size: 0.85rem;
     color: var(--muted);

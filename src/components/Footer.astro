@@ -2,8 +2,8 @@
 import Logo from "./Logo.astro";
 import { COMPANY, type Lang } from "../data/site";
 import { UI } from "../i18n/ui";
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; base?: string }
+const { lang, base = "" } = Astro.props;
 const t = UI[lang];
 const year = new Date().getFullYear();
 ---
@@ -14,9 +14,9 @@ const year = new Date().getFullYear();
       <p>{t.footer.tagline}</p>
     </div>
     <nav class="links" aria-label="Footer">
-      <a href="#work">{t.nav.work}</a>
-      <a href="#services">{t.nav.services}</a>
-      <a href="#products">{t.nav.products}</a>
+      <a href={`${base}#work`}>{t.nav.work}</a>
+      <a href={`${base}#services`}>{t.nav.services}</a>
+      <a href={`${base}#products`}>{t.nav.products}</a>
       <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
     </nav>
   </div>
