@@ -119,7 +119,7 @@ const en = {
     waText: "Hi Martin, I'd like to book 30 minutes to talk about a system for my business.",
   },
   footer: {
-    tagline: "Infinite quality, no limits.",
+    tagline: "Software we take care of.",
     rights: "All rights reserved.",
   },
 };
@@ -238,7 +238,7 @@ const es: Dict = {
     waText: "Hola Martin, quiero agendar 30 minutos para hablar de un sistema para mi negocio.",
   },
   footer: {
-    tagline: "Calidad infinita, sin límites.",
+    tagline: "Software del que nos hacemos cargo.",
     rights: "Todos los derechos reservados.",
   },
 };
@@ -355,7 +355,7 @@ const de: Dict = {
     waText: "Hallo Martin, ich möchte 30 Minuten buchen, um über ein System für mein Unternehmen zu sprechen.",
   },
   footer: {
-    tagline: "Unendliche Qualität, ohne Grenzen.",
+    tagline: "Software, um die wir uns kümmern.",
     rights: "Alle Rechte vorbehalten.",
   },
 };
@@ -472,7 +472,7 @@ const pt: Dict = {
     waText: "Olá Martin, quero agendar 30 minutos para falar sobre um sistema para minha empresa.",
   },
   footer: {
-    tagline: "Qualidade infinita, sem limites.",
+    tagline: "Software do qual cuidamos.",
     rights: "Todos os direitos reservados.",
   },
 };
