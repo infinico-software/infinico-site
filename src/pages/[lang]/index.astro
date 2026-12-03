@@ -15,8 +15,6 @@ const lang = Astro.params.lang as Lang;
 const t = UI[lang];
 const featured = CASES.filter((c) => c.feature);
 const others = CASES.filter((c) => !c.feature);
-/** The case shown as the hero's product view. */
-const heroCase = CASES.find((c) => c.slug === "werner-bernheim")!;
 const team = [{ p: PROFILES.martin }, { p: PROFILES.felipe }];
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
@@ -44,17 +42,6 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
             {t.hero.loaded} <strong id="load-time">—</strong>
           </p>
         </div>
-        <a class="hero-shot h-anim" style="--d:420ms" href={`/${lang}/work/${heroCase.slug}/`} aria-label={`${heroCase.client} — ${heroCase.title[lang]}`}>
-          <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>{host(heroCase.url!)}</span></div>
-          <Image
-            src={heroCase.image!}
-            alt={heroCase.title[lang]}
-            widths={[480, 800, 1200]}
-            sizes="(min-width: 1000px) 620px, 100vw"
-            loading="eager"
-            decoding="async"
-          />
-        </a>
       </div>
     </section>
 
@@ -395,7 +382,7 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
     font-variant-numeric: tabular-nums;
   }
   .hero-title .second {
-    color: var(--muted);
+    color: var(--accent);
   }
   /* Signature: the dot of the "infinico." wordmark. */
   .sig {
@@ -404,34 +391,6 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
     border-radius: 50%;
     background: var(--grad);
     flex: none;
-  }
-  .hero-shot {
-    display: block;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid var(--line-2);
-    background: var(--bg-3);
-    box-shadow: 0 32px 80px -32px rgb(0 0 0 / 0.8);
-    transition: border-color 0.3s;
-  }
-  .hero-shot:hover {
-    border-color: rgb(255 255 255 / 0.24);
-  }
-  .hero-shot img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top;
-  }
-  @media (min-width: 1000px) {
-    .hero-in {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-      gap: 4rem;
-    }
-    .hero-title {
-      font-size: clamp(2.6rem, 4.4vw, 4.4rem);
-    }
   }
 
   /* ---------- CLIENTS ---------- */
@@ -828,7 +787,7 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
     letter-spacing: -0.05em;
   }
   .contact-title .second {
-    color: var(--muted);
+    color: var(--accent);
     display: inline-block;
     text-wrap: balance;
   }
