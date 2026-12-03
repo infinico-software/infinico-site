@@ -9,9 +9,9 @@ export const LANG_NAMES: Record<Lang, string> = {
 
 const en = {
   meta: {
-    title: "Infinico Software — You grow the business. We take care of the systems.",
+    title: "Infinico Software | You grow the business. We take care of the systems.",
     description:
-      "Infinico designs, builds and runs the software businesses depend on — and stands behind it in production. Websites, platforms, products and business systems. Montevideo, Uruguay.",
+      "Infinico designs, builds and runs the software businesses depend on, and stands behind it in production. Websites, platforms, products and business systems. Montevideo, Uruguay.",
   },
   nav: {
     work: "Work",
@@ -39,18 +39,17 @@ const en = {
     title: "In the age of AI, anyone can write code. Understanding your business is another story.",
     items: [
       { title: "We understand your business", text: "Before any code, we learn how you sell, operate and decide. AI can write a function; it can't tell you which system your company actually needs." },
-      { title: "We take care of it", text: "We don't hand over code and disappear. We run what we build: monitoring, backups, improvements. When something matters, you talk to a founder — not a ticket queue." },
+      { title: "We take care of it", text: "We don't hand over code and disappear. We run what we build: monitoring, backups, improvements. When something matters, you talk to a founder, not a ticket queue." },
       { title: "Proven when it counts", text: "Live events, launch days, sales peaks. We simulate real load on our systems before your first customer ever touches them." },
     ],
   },
   speed: {
     eyebrow: "Track record",
     title: "Proof, not promises.",
-    sub: "And yes — everything we build is fast. Speed isn't our pitch. It's the standard.",
+    sub: "And yes: everything we build is fast. Speed isn't our pitch. It's the standard.",
     stats: [
-      { value: "0", unit: "errors", label: "with 727 requests per second in the load tests of a test-drive platform" },
-      { value: "7", unit: "min", label: "from a price change in the catalog to the live website, automatically" },
-      { value: "280+", unit: "", label: "people using our system at the same time, live, at a brand event — without a single failure" },
+      { value: "0", unit: "errors", label: "at 727 requests per second, in the load tests before a launch" },
+      { value: "280+", unit: "", label: "people using one of our systems at the same time, live, without a single failure" },
     ],
   },
   services: {
@@ -63,7 +62,7 @@ const en = {
       },
       {
         title: "Products & SaaS",
-        text: "From idea to paying customers. We launch and run products of our own, so we think like owners — not like a vendor.",
+        text: "From idea to paying customers. We launch and run products of our own, so we think like owners, not like a vendor.",
       },
       {
         title: "Business systems",
@@ -128,7 +127,7 @@ export type Dict = typeof en;
 
 const es: Dict = {
   meta: {
-    title: "Infinico Software — Vos hacé crecer tu negocio. De los sistemas nos encargamos nosotros.",
+    title: "Infinico Software | Vos hacé crecer tu negocio. De los sistemas nos encargamos nosotros.",
     description:
       "Infinico diseña, construye y opera el software del que dependen las empresas, y responde por él en producción. Sitios, plataformas, productos y sistemas de gestión. Montevideo, Uruguay.",
   },
@@ -167,9 +166,8 @@ const es: Dict = {
     title: "Pruebas, no promesas.",
     sub: "Y sí: todo lo que hacemos es rápido. La velocidad no es nuestro argumento. Es el estándar.",
     stats: [
-      { value: "0", unit: "errores", label: "con 727 pedidos por segundo en las pruebas de carga de una plataforma de test drive" },
-      { value: "7", unit: "min", label: "desde un cambio de precio en el catálogo hasta el sitio publicado, automático" },
-      { value: "280+", unit: "", label: "personas usando nuestro sistema al mismo tiempo, en vivo, en un evento de marca — sin una sola falla" },
+      { value: "0", unit: "errores", label: "con 727 pedidos por segundo, en las pruebas de carga antes de un lanzamiento" },
+      { value: "280+", unit: "", label: "personas usando uno de nuestros sistemas al mismo tiempo, en vivo, sin una sola falla" },
     ],
   },
   services: {
@@ -245,9 +243,9 @@ const es: Dict = {
 
 const de: Dict = {
   meta: {
-    title: "Infinico Software — Sie lassen Ihr Geschäft wachsen. Um die Systeme kümmern wir uns.",
+    title: "Infinico Software | Sie lassen Ihr Geschäft wachsen. Um die Systeme kümmern wir uns.",
     description:
-      "Infinico entwirft, entwickelt und betreibt die Software, von der Unternehmen abhängen — und steht im Livebetrieb dafür ein. Websites, Plattformen, Produkte und Geschäftssysteme. Montevideo, Uruguay.",
+      "Infinico entwirft, entwickelt und betreibt die Software, von der Unternehmen abhängen, und steht im Livebetrieb dafür ein. Websites, Plattformen, Produkte und Geschäftssysteme. Montevideo, Uruguay.",
   },
   nav: {
     work: "Projekte",
@@ -275,7 +273,7 @@ const de: Dict = {
     title: "Im Zeitalter der KI kann jeder Code schreiben. Ihr Geschäft zu verstehen, ist etwas anderes.",
     items: [
       { title: "Wir verstehen Ihr Geschäft", text: "Bevor wir Code schreiben, lernen wir, wie Sie verkaufen, arbeiten und entscheiden. KI kann eine Funktion schreiben; sie kann Ihnen nicht sagen, welches System Ihr Unternehmen braucht." },
-      { title: "Wir kümmern uns darum", text: "Wir liefern keinen Code ab und verschwinden. Wir betreiben, was wir bauen: Monitoring, Backups, Weiterentwicklung. Wenn es darauf ankommt, sprechen Sie mit einem Gründer — nicht mit einem Ticketsystem." },
+      { title: "Wir kümmern uns darum", text: "Wir liefern keinen Code ab und verschwinden. Wir betreiben, was wir bauen: Monitoring, Backups, Weiterentwicklung. Wenn es darauf ankommt, sprechen Sie mit einem Gründer, nicht mit einem Ticketsystem." },
       { title: "Bewährt, wenn es zählt", text: "Live-Events, Launch-Tage, Verkaufsspitzen. Wir simulieren echte Last auf unseren Systemen, bevor Ihr erster Kunde sie nutzt." },
     ],
   },
@@ -284,9 +282,8 @@ const de: Dict = {
     title: "Beweise statt Versprechen.",
     sub: "Und ja: Alles, was wir bauen, ist schnell. Geschwindigkeit ist nicht unser Argument. Sie ist der Standard.",
     stats: [
-      { value: "0", unit: "Fehler", label: "bei 727 Anfragen pro Sekunde in den Lasttests einer Probefahrt-Plattform" },
-      { value: "7", unit: "Min.", label: "von einer Preisänderung im Katalog bis zur Live-Website, automatisch" },
-      { value: "280+", unit: "", label: "Menschen nutzten unser System gleichzeitig, live bei einem Markenevent — ohne einen einzigen Ausfall" },
+      { value: "0", unit: "Fehler", label: "bei 727 Anfragen pro Sekunde, in den Lasttests vor einem Launch" },
+      { value: "280+", unit: "", label: "Menschen nutzten eines unserer Systeme gleichzeitig, live, ohne einen einzigen Ausfall" },
     ],
   },
   services: {
@@ -303,7 +300,7 @@ const de: Dict = {
       },
       {
         title: "Geschäftssysteme",
-        text: "CRMs, Kataloge, Kalkulationstools, Backoffice. Software, die sich an Ihre Abläufe anpasst — nicht umgekehrt.",
+        text: "CRMs, Kataloge, Kalkulationstools, Backoffice. Software, die sich an Ihre Abläufe anpasst, nicht umgekehrt.",
       },
       {
         title: "Integrationen & Automatisierung",
@@ -362,9 +359,9 @@ const de: Dict = {
 
 const pt: Dict = {
   meta: {
-    title: "Infinico Software — Você faz seu negócio crescer. Dos sistemas, cuidamos nós.",
+    title: "Infinico Software | Você faz seu negócio crescer. Dos sistemas, cuidamos nós.",
     description:
-      "A Infinico projeta, desenvolve e opera o software do qual as empresas dependem — e responde por ele em produção. Sites, plataformas, produtos e sistemas de gestão. Montevidéu, Uruguai.",
+      "A Infinico projeta, desenvolve e opera o software do qual as empresas dependem, e responde por ele em produção. Sites, plataformas, produtos e sistemas de gestão. Montevidéu, Uruguai.",
   },
   nav: {
     work: "Projetos",
@@ -401,9 +398,8 @@ const pt: Dict = {
     title: "Provas, não promessas.",
     sub: "E sim: tudo o que fazemos é rápido. Velocidade não é nosso argumento. É o padrão.",
     stats: [
-      { value: "0", unit: "erros", label: "com 727 requisições por segundo nos testes de carga de uma plataforma de test drive" },
-      { value: "7", unit: "min", label: "de uma mudança de preço no catálogo até o site publicado, automaticamente" },
-      { value: "280+", unit: "", label: "pessoas usando nosso sistema ao mesmo tempo, ao vivo, em um evento de marca — sem nenhuma falha" },
+      { value: "0", unit: "erros", label: "com 727 requisições por segundo, nos testes de carga antes de um lançamento" },
+      { value: "280+", unit: "", label: "pessoas usando um de nossos sistemas ao mesmo tempo, ao vivo, sem nenhuma falha" },
     ],
   },
   services: {

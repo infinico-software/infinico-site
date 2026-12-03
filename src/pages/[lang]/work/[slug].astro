@@ -26,7 +26,7 @@ const t = UI[lang];
 const base = `/${lang}/`;
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
 const pageUrl = `${COMPANY.url}/${lang}/work/${c.slug}/`;
-const title = `${c.client} — ${c.title[lang]} · ${COMPANY.name}`;
+const title = `${c.client}: ${c.title[lang]} | ${COMPANY.name}`;
 const shot = c.image ? await getImage({ src: c.image, width: 1200, format: "jpeg", quality: 80 }) : undefined;
 const wa = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(t.contact.waText)}`;
 

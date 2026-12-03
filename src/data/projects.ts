@@ -110,10 +110,10 @@ export const CASES: Case[] = [
       pt: "Um ecossistema digital completo para uma concessionária",
     },
     summary: {
-      en: "Corporate website, trucks & buses site, central product catalog (PIM), certified used-car site, sales CRM and test-drive event platform — all connected.",
-      es: "Sitio corporativo, sitio de camiones y buses, catálogo central de productos (PIM), sitio de usados certificados, CRM de ventas y plataforma de test drive — todo conectado.",
-      de: "Unternehmenswebsite, Lkw- und Bus-Website, zentraler Produktkatalog (PIM), Gebrauchtwagen-Website, Vertriebs-CRM und Probefahrt-Plattform — alles verbunden.",
-      pt: "Site corporativo, site de caminhões e ônibus, catálogo central de produtos (PIM), site de seminovos certificados, CRM de vendas e plataforma de test drive — tudo conectado.",
+      en: "Corporate website, trucks & buses site, central product catalog (PIM), certified used-car site, sales CRM and test-drive event platform, all connected.",
+      es: "Sitio corporativo, sitio de camiones y buses, catálogo central de productos (PIM), sitio de usados certificados, CRM de ventas y plataforma de test drive, todo conectado.",
+      de: "Unternehmenswebsite, Lkw- und Bus-Website, zentraler Produktkatalog (PIM), Gebrauchtwagen-Website, Vertriebs-CRM und Probefahrt-Plattform, alles verbunden.",
+      pt: "Site corporativo, site de caminhões e ônibus, catálogo central de produtos (PIM), site de seminovos certificados, CRM de vendas e plataforma de test drive, tudo conectado.",
     },
     points: {
       en: [
