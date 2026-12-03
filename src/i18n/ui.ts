@@ -55,7 +55,7 @@ const en = {
   },
   services: {
     eyebrow: "What we do",
-    title: "One team, from the first idea to production.",
+    title: "We design it, build it and keep it running.",
     items: [
       {
         title: "Websites & platforms",
@@ -174,7 +174,7 @@ const es: Dict = {
   },
   services: {
     eyebrow: "Qué hacemos",
-    title: "Un solo equipo, de la idea a producción.",
+    title: "Lo diseñamos, lo construimos y lo mantenemos funcionando.",
     items: [
       {
         title: "Sitios y plataformas",
@@ -291,7 +291,7 @@ const de: Dict = {
   },
   services: {
     eyebrow: "Leistungen",
-    title: "Ein Team, von der ersten Idee bis zum Livebetrieb.",
+    title: "Wir entwerfen es, entwickeln es und halten es am Laufen.",
     items: [
       {
         title: "Websites & Plattformen",
@@ -408,7 +408,7 @@ const pt: Dict = {
   },
   services: {
     eyebrow: "O que fazemos",
-    title: "Uma só equipe, da ideia à produção.",
+    title: "Projetamos, desenvolvemos e mantemos funcionando.",
     items: [
       {
         title: "Sites e plataformas",
