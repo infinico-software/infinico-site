@@ -115,10 +115,8 @@ p {
 
 /* Type */
 .eyebrow {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
+  font-weight: 400;
   color: var(--muted);
 }
 .h-section {

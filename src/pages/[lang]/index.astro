@@ -15,6 +15,8 @@ const lang = Astro.params.lang as Lang;
 const t = UI[lang];
 const featured = CASES.filter((c) => c.feature);
 const others = CASES.filter((c) => !c.feature);
+/** The case shown as the hero's product view. */
+const heroCase = CASES.find((c) => c.slug === "buscars")!;
 const team = [{ p: PROFILES.martin }, { p: PROFILES.felipe }];
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
@@ -26,41 +28,46 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
   <main>
     <!-- HERO -->
     <section class="hero">
-      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="grid-bg" aria-hidden="true"></div>
       <div class="wrap hero-in">
-        <h1 class="hero-title">
-          <span class="line"><span style="--d:80ms">{t.hero.title1}</span></span>
-          <span class="line"><span class="grad-text" style="--d:200ms">{t.hero.title2}</span></span>
-        </h1>
-        <p class="lead h-anim" style="--d:380ms">{t.hero.sub}</p>
-        <div class="actions h-anim" style="--d:500ms">
-          <a class="btn btn-primary" href="#contact">{t.hero.cta1} <span class="arrow">→</span></a>
-          <a class="btn btn-ghost" href="#work">{t.hero.cta2}</a>
+        <div class="hero-text">
+          <h1 class="hero-title">
+            <span class="line"><span style="--d:80ms">{t.hero.title1}</span></span>
+            <span class="line"><span class="second" style="--d:200ms">{t.hero.title2}</span></span>
+          </h1>
+          <p class="lead h-anim" style="--d:380ms">{t.hero.sub}</p>
+          <div class="actions h-anim" style="--d:500ms">
+            <a class="btn btn-primary" href="#contact">{t.hero.cta1} <span class="arrow">→</span></a>
+            <a class="btn btn-ghost" href="#work">{t.hero.cta2}</a>
+          </div>
+          <p class="loaded h-anim" style="--d:650ms" aria-live="polite">
+            <span class="sig" aria-hidden="true"></span>
+            {t.hero.loaded} <strong id="load-time">—</strong>
+          </p>
         </div>
-        <p class="loaded h-anim" style="--d:650ms" aria-live="polite">
-          <span class="pulse" aria-hidden="true"></span>
-          {t.hero.loaded} <strong id="load-time">—</strong>
-        </p>
+        <a class="hero-shot h-anim" style="--d:420ms" href={`/${lang}/work/${heroCase.slug}/`} aria-label={`${heroCase.client} — ${heroCase.title[lang]}`}>
+          <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>{host(heroCase.url!)}</span></div>
+          <Image
+            src={heroCase.image!}
+            alt={heroCase.title[lang]}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 1000px) 620px, 100vw"
+            loading="eager"
+            decoding="async"
+          />
+        </a>
       </div>
     </section>
 
     <!-- CLIENTS -->
     <section class="clients" aria-label={t.clients.label}>
       <p class="eyebrow wrap">{t.clients.label}</p>
-      <div class="marquee">
-        <div class="track">
-          {[0, 1].map((k) => (
-            <ul aria-hidden={k === 1 ? "true" : undefined}>
-              {CLIENT_LOGOS.map((c) => (
-                <li>
-                  <Image src={c.src} alt={k === 1 ? "" : c.name} height={c.h * 2} style={`height:${c.h}px`} loading="lazy" decoding="async" />
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
+      <ul class="logos wrap">
+        {CLIENT_LOGOS.map((c) => (
+          <li>
+            <Image src={c.src} alt={c.name} height={c.h * 2} style={`height:${c.h}px`} loading="lazy" decoding="async" />
+          </li>
+        ))}
+      </ul>
     </section>
 
     <!-- WHY -->
@@ -97,7 +104,7 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
             t.speed.stats.map((s, i) => (
               <div class="stat" data-reveal style={`--d:${i * 120}ms`}>
                 <p class="num">
-                  <span class="grad-text">{s.value}</span>
+                  <span class="fig">{s.value}</span>
                   {s.unit && <small>{s.unit}</small>}
                 </p>
                 <p class="stat-label">{s.label}</p>
@@ -189,7 +196,7 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
                 <p class="muted small">{c.summary[lang]}</p>
                 {c.metric && (
                   <p class="metric">
-                    <span class="grad-text">{c.metric.value}</span> {c.metric.label[lang]}
+                    <span class="fig">{c.metric.value}</span> {c.metric.label[lang]}
                   </p>
                 )}
                 <a class="link other-link" href={`/${lang}/work/${c.slug}/`}>
@@ -278,11 +285,10 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
 
     <!-- CONTACT -->
     <section class="section contact" id="contact">
-      <div class="aurora soft" aria-hidden="true"><i></i><i></i></div>
       <div class="wrap contact-in" data-reveal>
         <p class="eyebrow">{t.contact.eyebrow}</p>
         <h2 class="contact-title">
-          {t.contact.title1}<br /><span class="grad-text">{t.contact.title2}</span>
+          {t.contact.title1}<br /><span class="second">{t.contact.title2}</span>
         </h2>
         <p class="lead">{t.contact.sub}</p>
         <div class="actions">
@@ -325,9 +331,13 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
     align-items: center;
     padding: 8rem 0 5rem;
     overflow: hidden;
-    isolation: isolate;
   }
   .hero-in {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  .hero-text {
     display: grid;
     gap: 1.75rem;
   }
@@ -384,62 +394,44 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
-  .pulse {
+  .hero-title .second {
+    color: var(--muted);
+  }
+  /* Signature: the dot of the "infinico." wordmark. */
+  .sig {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #22c55e;
-    box-shadow: 0 0 0 0 rgb(34 197 94 / 0.6);
-    animation: ping 2.2s infinite;
+    background: var(--grad);
+    flex: none;
   }
-  @keyframes ping {
-    70% { box-shadow: 0 0 0 9px rgb(34 197 94 / 0); }
-    100% { box-shadow: 0 0 0 0 rgb(34 197 94 / 0); }
+  .hero-shot {
+    display: block;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line-2);
+    background: var(--bg-3);
+    box-shadow: 0 32px 80px -32px rgb(0 0 0 / 0.8);
+    transition: border-color 0.3s;
   }
-
-  /* Aurora: blurred gradient blobs drifting slowly. GPU-only (transform). */
-  .aurora {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    filter: blur(80px);
-    opacity: 0.55;
+  .hero-shot:hover {
+    border-color: rgb(255 255 255 / 0.24);
   }
-  .aurora i {
-    position: absolute;
-    border-radius: 50%;
-    will-change: transform;
+  .hero-shot img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
   }
-  .aurora i:nth-child(1) {
-    width: 46vmax; height: 46vmax; right: -12vmax; top: -14vmax;
-    background: radial-gradient(circle, #2563eb 0%, transparent 65%);
-    animation: drift1 22s ease-in-out infinite alternate;
-  }
-  .aurora i:nth-child(2) {
-    width: 40vmax; height: 40vmax; right: 8vmax; top: 18vh;
-    background: radial-gradient(circle, #7c3aed 0%, transparent 65%);
-    animation: drift2 26s ease-in-out infinite alternate;
-  }
-  .aurora i:nth-child(3) {
-    width: 26vmax; height: 26vmax; left: -8vmax; bottom: -10vmax;
-    background: radial-gradient(circle, #1d4ed8 0%, transparent 65%);
-    opacity: 0.6;
-    animation: drift1 30s ease-in-out infinite alternate-reverse;
-  }
-  @keyframes drift1 { to { transform: translate3d(-8vmax, 6vmax, 0) scale(1.1); } }
-  @keyframes drift2 { to { transform: translate3d(6vmax, -5vmax, 0) scale(0.9); } }
-  .grid-bg {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 72px 72px;
-    mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000 10%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000 10%, transparent 75%);
-    opacity: 0.5;
+  @media (min-width: 1000px) {
+    .hero-in {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 4rem;
+    }
+    .hero-title {
+      font-size: clamp(2.6rem, 4.4vw, 4.4rem);
+    }
   }
 
   /* ---------- CLIENTS ---------- */
@@ -449,48 +441,31 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
     display: grid;
     gap: 1.25rem;
   }
-  .marquee {
-    overflow: hidden;
-    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  }
-  .track {
+  .logos {
     display: flex;
-    width: max-content;
-    animation: marquee 38s linear infinite;
-  }
-  .marquee:hover .track {
-    animation-play-state: paused;
-  }
-  .track ul {
-    display: flex;
-    gap: clamp(2.5rem, 6vw, 5rem);
-    padding: 0 clamp(1.25rem, 3vw, 2.5rem);
-    margin: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem 3rem;
+    margin: 0 auto;
+    padding: 0 0 1.5rem;
     list-style: none;
   }
-  .track ul {
-    align-items: center;
-  }
-  .track li {
+  .logos li {
     display: flex;
     align-items: center;
-    height: 3.5rem;
-    padding-bottom: 1.5rem;
-    box-sizing: content-box;
+    height: 3rem;
   }
-  /* Real client logos, shown as one white monochrome set so the strip reads calm and premium. */
-  .track img {
+  /* Real client logos as one white monochrome set. */
+  .logos img {
     width: auto;
     max-width: none;
     filter: brightness(0) invert(1);
     opacity: 0.6;
-    transition: opacity 0.4s;
   }
-  .track li:hover img {
-    opacity: 1;
+  @media (max-width: 699px) {
+    .logos { justify-content: center; gap: 1.5rem 2.5rem; }
   }
-  @keyframes marquee { to { transform: translateX(-50%); } }
 
   /* ---------- WHY ---------- */
   .why {
@@ -527,6 +502,7 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
     gap: 0.75rem;
   }
   .num {
+    font-variant-numeric: tabular-nums;
     font-weight: 300;
     font-size: clamp(3.5rem, 9vw, 6rem);
     line-height: 1;
@@ -589,15 +565,13 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
   .idx {
     font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
     color: var(--blue);
   }
   .tag {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--dim);
+    font-size: 0.85rem;
+    color: var(--muted);
   }
   .link {
     display: inline-flex;
@@ -643,9 +617,9 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
     border: 1px solid var(--line-2);
     background: var(--bg-3);
     box-shadow: 0 40px 120px -40px rgb(59 130 246 / 0.35), 0 0 0 1px rgb(0 0 0 / 0.4);
-    transition: transform 0.9s var(--ease);
+    transition: border-color 0.3s;
   }
-  .case:hover .shot { transform: translateY(-6px) scale(1.01); }
+  .case:hover .shot { border-color: rgb(255 255 255 / 0.24); }
   .chrome {
     display: flex;
     align-items: center;
@@ -725,7 +699,7 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
     font-size: 0.85rem;
     color: var(--muted);
   }
-  .metric .grad-text { font-size: 1.6rem; font-weight: 300; letter-spacing: -0.03em; }
+  .metric .fig { font-size: 1.6rem; font-weight: 300; letter-spacing: -0.03em; color: var(--text); font-variant-numeric: tabular-nums; }
   @media (min-width: 760px) {
     .others { grid-template-columns: repeat(2, 1fr); }
   }
@@ -823,9 +797,6 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
     text-align: center;
     border-top: 1px solid var(--line);
   }
-  .aurora.soft { opacity: 0.35; }
-  .aurora.soft i:nth-child(1) { right: auto; left: 50%; top: 10%; translate: -70% 0; }
-  .aurora.soft i:nth-child(2) { right: auto; left: 50%; top: 20%; translate: -20% 0; }
   .contact-in {
     display: grid;
     justify-items: center;
@@ -837,7 +808,8 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
     line-height: 1.02;
     letter-spacing: -0.05em;
   }
-  .contact-title .grad-text {
+  .contact-title .second {
+    color: var(--muted);
     display: inline-block;
     text-wrap: balance;
   }

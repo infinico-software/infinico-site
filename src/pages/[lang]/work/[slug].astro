@@ -71,7 +71,6 @@ const ld = [
   <main>
     <article>
       <header class="cs-hero">
-        <div class="aurora" aria-hidden="true"><i></i><i></i></div>
         <div class="wrap cs-head">
           <a class="back h-anim" href={`${base}#work`}><span aria-hidden="true">←</span> {t.work.back}</a>
           <p class="tag h-anim" style="--d:80ms">{c.client} · {c.industry[lang]}</p>
@@ -82,7 +81,7 @@ const ld = [
               <div class="cs-meta h-anim" style="--d:360ms">
                 {c.metric && (
                   <p class="metric">
-                    <span class="grad-text">{c.metric.value}</span> {c.metric.label[lang]}
+                    <span class="fig">{c.metric.value}</span> {c.metric.label[lang]}
                   </p>
                 )}
                 {c.url && (
@@ -145,7 +144,6 @@ const ld = [
     </section>
 
     <section class="section cs-cta">
-      <div class="aurora soft" aria-hidden="true"><i></i><i></i></div>
       <div class="wrap cta-in" data-reveal>
         <h2 class="h-section">{t.work.ctaTitle}</h2>
         <p class="lead">{t.work.ctaText}</p>
@@ -189,10 +187,7 @@ const ld = [
   .back span { transition: transform 0.4s var(--ease); }
   .back:hover span { transform: translateX(-3px); }
   .tag {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 0.9rem;
     color: var(--muted);
   }
   h1 {
@@ -214,7 +209,7 @@ const ld = [
     margin-top: 0.5rem;
   }
   .metric { font-size: 0.9rem; color: var(--muted); }
-  .metric .grad-text { font-size: 2rem; font-weight: 300; letter-spacing: -0.03em; }
+  .metric .fig { font-size: 2rem; font-weight: 300; letter-spacing: -0.03em; color: var(--text); font-variant-numeric: tabular-nums; }
 
   /* Hero entrance (same rhythm as the home page). */
   .h-anim { animation: up 1s var(--ease) both; animation-delay: var(--d, 0ms); }
@@ -303,21 +298,6 @@ const ld = [
   .cta-in .lead { margin-inline: auto; }
   .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
   @media (max-width: 479px) { .actions .btn { width: 100%; } }
-
-  /* Aurora glow (compact copy of the home page effect). */
-  .aurora { position: absolute; inset: 0; pointer-events: none; filter: blur(80px); opacity: 0.55; }
-  .aurora i { position: absolute; border-radius: 50%; }
-  .aurora i:nth-child(1) { width: 42vmax; height: 42vmax; left: -10vmax; top: -18vmax; background: rgb(59 130 246 / 0.35); }
-  .aurora i:nth-child(2) { width: 36vmax; height: 36vmax; right: -12vmax; top: -6vmax; background: rgb(139 92 246 / 0.3); }
-  .aurora.soft { opacity: 0.35; }
-  .aurora {
-    -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 70%, transparent);
-    mask-image: linear-gradient(transparent, #000 25%, #000 70%, transparent);
-  }
-  .cs-hero .aurora {
-    -webkit-mask-image: linear-gradient(#000 60%, transparent);
-    mask-image: linear-gradient(#000 60%, transparent);
-  }
 
   @media (prefers-reduced-motion: reduce) {
     .h-anim { animation: none; }
