@@ -16,7 +16,7 @@ const t = UI[lang];
 const featured = CASES.filter((c) => c.feature);
 const others = CASES.filter((c) => !c.feature);
 /** The case shown as the hero's product view. */
-const heroCase = CASES.find((c) => c.slug === "buscars")!;
+const heroCase = CASES.find((c) => c.slug === "werner-bernheim")!;
 const team = [{ p: PROFILES.martin }, { p: PROFILES.felipe }];
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
@@ -104,7 +104,7 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
             t.speed.stats.map((s, i) => (
               <div class="stat" data-reveal style={`--d:${i * 120}ms`}>
                 <p class="num">
-                  <span class="fig">{s.value}</span>
+                  <span class="fig" data-count={s.value}>{s.value}</span>
                   {s.unit && <small>{s.unit}</small>}
                 </p>
                 <p class="stat-label">{s.label}</p>
@@ -167,7 +167,7 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
                   <p class="muted">{c.summary[lang]}</p>
                   {c.points[lang].length > 0 && (
                     <ul class="points">
-                      {c.points[lang].map((p) => <li>{p}</li>)}
+                      {c.points[lang].slice(0, 3).map((p) => <li>{p}</li>)}
                     </ul>
                   )}
                   <div class="case-links">
@@ -196,7 +196,7 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
                 <p class="muted small">{c.summary[lang]}</p>
                 {c.metric && (
                   <p class="metric">
-                    <span class="fig">{c.metric.value}</span> {c.metric.label[lang]}
+                    <span class="fig" data-count={c.metric.value}>{c.metric.value}</span> {c.metric.label[lang]}
                   </p>
                 )}
                 <a class="link other-link" href={`/${lang}/work/${c.slug}/`}>
@@ -746,10 +746,29 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
     gap: 0;
   }
   .steps li {
+    position: relative;
     display: grid;
     gap: 0.6rem;
     padding: 1.75rem 0;
     border-top: 1px solid var(--line);
+  }
+  /* The process draws itself: each step's rule fills in order as it appears. */
+  .steps li::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--grad);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1s var(--ease);
+    transition-delay: calc(var(--d, 0ms) + 200ms);
+  }
+  .steps li.in::before,
+  :global(html:not(.js)) .steps li::before {
+    transform: scaleX(1);
   }
   .steps h3 { font-size: 1.4rem; font-weight: 300; letter-spacing: -0.03em; }
   @media (min-width: 900px) {

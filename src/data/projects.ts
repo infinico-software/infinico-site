@@ -19,6 +19,8 @@ export interface Case {
   title: L;
   summary: L;
   points: L<string[]>;
+  /** What we did on this project, when it needs saying (e.g. shared with another team). */
+  role?: L;
   metric?: { value: string; label: L };
   url?: string;
   image?: ImageMetadata;
@@ -43,16 +45,50 @@ export const CASES: Case[] = [
       pt: "O marketplace da associação de concessionárias do Uruguai",
     },
     summary: {
-      en: "New and used cars from verified ASCOMA members only. Stock imports from dealer systems, a Meta catalog feed for ads, an analytics dashboard and an API consumed by a bank's car-financing app.",
-      es: "Autos nuevos y usados solo de socios verificados de ASCOMA. Importación de stock desde los sistemas de cada concesionario, feed de catálogo para anuncios en Meta, dashboard de analytics y una API que consume la app de financiación de un banco.",
-      de: "Neu- und Gebrauchtwagen ausschließlich von verifizierten ASCOMA-Mitgliedern. Bestandsimport aus Händlersystemen, Meta-Katalogfeed für Anzeigen, Analytics-Dashboard und eine API für die Autofinanzierungs-App einer Bank.",
-      pt: "Carros novos e usados apenas de associados verificados da ASCOMA. Importação de estoque dos sistemas das concessionárias, feed de catálogo para anúncios na Meta, dashboard de analytics e uma API usada pelo app de financiamento de um banco.",
+      en: "Buscars brings together new and used cars listed only by ASCOMA member dealers. We have led the project with ASCOMA from the start, and we build the integrations and tools that came after the first version.",
+      es: "Buscars reúne autos nuevos y usados publicados solo por automotoras socias de ASCOMA. Lideramos el proyecto junto a ASCOMA desde el inicio y construimos las integraciones y herramientas que vinieron después de la primera versión.",
+      de: "Buscars bündelt Neu- und Gebrauchtwagen, die ausschließlich von ASCOMA-Mitgliedshändlern angeboten werden. Wir leiten das Projekt gemeinsam mit ASCOMA seit Beginn und entwickeln die Integrationen und Werkzeuge, die nach der ersten Version kamen.",
+      pt: "O Buscars reúne carros novos e usados publicados apenas por concessionárias associadas à ASCOMA. Lideramos o projeto junto com a ASCOMA desde o início e construímos as integrações e ferramentas que vieram depois da primeira versão.",
+    },
+    role: {
+      en: "The first version of the platform was built by Above Software. We led the project and the relationship with ASCOMA and the dealers, and then took on its evolution: the bank integration, the ads feed, the new analytics and the back office.",
+      es: "La primera versión de la plataforma la desarrolló Above Software. Nosotros lideramos el proyecto y la relación con ASCOMA y las automotoras, y después tomamos su evolución: la integración con el banco, el feed de anuncios, el nuevo analytics y el back office.",
+      de: "Die erste Version der Plattform hat Above Software entwickelt. Wir haben das Projekt und die Zusammenarbeit mit ASCOMA und den Händlern geleitet und danach die Weiterentwicklung übernommen: Bankintegration, Anzeigen-Feed, neue Analytics und Backoffice.",
+      pt: "A primeira versão da plataforma foi desenvolvida pela Above Software. Nós lideramos o projeto e a relação com a ASCOMA e as concessionárias, e depois assumimos sua evolução: a integração com o banco, o feed de anúncios, o novo analytics e o back office.",
     },
     points: {
-      en: ["Automatic stock sync from dealer platforms", "Integration with a bank's financing app", "Meta catalog for dynamic ads"],
-      es: ["Sincronización automática de stock", "Integración con la app de financiación de un banco", "Catálogo de Meta para anuncios dinámicos"],
-      de: ["Automatischer Bestandsabgleich", "Integration in die Finanzierungs-App einer Bank", "Meta-Katalog für dynamische Anzeigen"],
-      pt: ["Sincronização automática de estoque", "Integração com o app de financiamento de um banco", "Catálogo da Meta para anúncios dinâmicos"],
+      en: [
+        "Project leadership and coordination with ASCOMA and its member dealers",
+        "An API for a bank's car-financing app, with filters, ranking and rate limits",
+        "Each dealer's branches linked to the bank's app",
+        "Catalog feed for dynamic ads on Meta",
+        "Analytics dashboard redesigned, with new metrics: searches, listings and the traffic that comes from the bank",
+        "Back office for ASCOMA: dealer onboarding, permissions and change history",
+      ],
+      es: [
+        "Liderazgo del proyecto y coordinación con ASCOMA y sus automotoras",
+        "API para la app de financiación de autos de un banco, con filtros, ranking y límites de uso",
+        "Vinculación de las sucursales de cada automotora con la app del banco",
+        "Feed del catálogo para anuncios dinámicos en Meta",
+        "Rediseño del panel de analytics y nuevas métricas: búsquedas, publicaciones y el tráfico que llega desde el banco",
+        "Back office para ASCOMA: altas de automotoras, permisos e historial de cambios",
+      ],
+      de: [
+        "Projektleitung und Abstimmung mit ASCOMA und den Mitgliedshändlern",
+        "Eine API für die Autofinanzierungs-App einer Bank, mit Filtern, Ranking und Nutzungslimits",
+        "Die Filialen jedes Händlers mit der App der Bank verknüpft",
+        "Katalog-Feed für dynamische Anzeigen auf Meta",
+        "Analytics-Dashboard neu gestaltet, mit neuen Kennzahlen: Suchen, Inserate und der Traffic, der von der Bank kommt",
+        "Backoffice für ASCOMA: Händler-Onboarding, Berechtigungen und Änderungshistorie",
+      ],
+      pt: [
+        "Liderança do projeto e coordenação com a ASCOMA e suas concessionárias",
+        "API para o app de financiamento de carros de um banco, com filtros, ranking e limites de uso",
+        "Filiais de cada concessionária vinculadas ao app do banco",
+        "Feed do catálogo para anúncios dinâmicos na Meta",
+        "Painel de analytics redesenhado, com novas métricas: buscas, anúncios e o tráfego que chega do banco",
+        "Back office para a ASCOMA: cadastro de concessionárias, permissões e histórico de alterações",
+      ],
     },
     url: "https://buscars.uy",
     image: buscars,
@@ -148,7 +184,12 @@ export const CASES: Case[] = [
       de: "Reservierung per Anzahlung, Zahlung via Mercado Pago oder Überweisung, Preise in Landeswährung zum offiziellen Kurs und ein Admin-Panel fürs Team.",
       pt: "Reserva com sinal, pagamento por Mercado Pago ou transferência, preços em moeda local pela cotação oficial e painel de gestão para a equipe.",
     },
-    points: { en: [], es: [], de: [], pt: [] },
+    points: {
+      en: ["Online reservation with a deposit", "Payment with Mercado Pago or bank transfer", "Local-currency prices from the official exchange rate", "Admin panel for the team"],
+      es: ["Reserva online con seña", "Pago con Mercado Pago o transferencia", "Precios en pesos con la cotización oficial", "Panel de gestión para el equipo"],
+      de: ["Online-Reservierung mit Anzahlung", "Zahlung via Mercado Pago oder Überweisung", "Preise in Landeswährung zum offiziellen Kurs", "Admin-Panel für das Team"],
+      pt: ["Reserva online com sinal", "Pagamento por Mercado Pago ou transferência", "Preços em moeda local pela cotação oficial", "Painel de gestão para a equipe"],
+    },
     url: "https://on-e.com.uy",
     image: one,
   },
@@ -168,7 +209,12 @@ export const CASES: Case[] = [
       de: "Zubehör für die neuesten Elektroauto-Modelle, mit Bestandsreservierung, Backoffice, E-Mail-Bestätigung und Backups alle 15 Minuten. Unabhängiger Shop, keine Verbindung zu Tesla, Inc.",
       pt: "Acessórios para os modelos mais novos de carros elétricos, com reserva de estoque, back office, confirmação por e-mail e backups a cada 15 minutos. Loja independente, sem relação com a Tesla, Inc.",
     },
-    points: { en: [], es: [], de: [], pt: [] },
+    points: {
+      en: ["Stock reserved in real time during the pre-sale", "Back office to manage orders", "Email confirmation for every order", "Backups every 15 minutes"],
+      es: ["Reserva de stock en tiempo real durante la preventa", "Back office para gestionar los pedidos", "Confirmación por mail de cada pedido", "Respaldos cada 15 minutos"],
+      de: ["Bestand wird im Vorverkauf in Echtzeit reserviert", "Backoffice zur Verwaltung der Bestellungen", "E-Mail-Bestätigung für jede Bestellung", "Backups alle 15 Minuten"],
+      pt: ["Reserva de estoque em tempo real durante a pré-venda", "Back office para gerenciar os pedidos", "Confirmação por e-mail de cada pedido", "Backups a cada 15 minutos"],
+    },
     url: "https://teslaaccesorios.com.uy",
   },
 ];

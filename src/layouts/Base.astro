@@ -99,6 +99,45 @@ const orgLd = {
       } else {
         els.forEach((el) => el.classList.add("in"));
       }
+
+      // Figures count up once, when they come into view.
+      const figs = document.querySelectorAll<HTMLElement>("[data-count]");
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (figs.length && !still && "IntersectionObserver" in window) {
+        const run = (el: HTMLElement) => {
+          const m = (el.dataset.count ?? "").match(/^(\d+)(.*)$/);
+          if (!m) return;
+          const end = Number(m[1]);
+          const rest = m[2];
+          const t0 = performance.now();
+          const dur = 1400;
+          const tick = (now: number) => {
+            const p = Math.min(1, (now - t0) / dur);
+            const e = 1 - Math.pow(1 - p, 3);
+            el.textContent = `${Math.round(end * e)}${rest}`;
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        };
+        const co = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                run(e.target as HTMLElement);
+                co.unobserve(e.target);
+              }
+            }
+          },
+          { threshold: 0.6 },
+        );
+        figs.forEach((el) => {
+          const m = (el.dataset.count ?? "").match(/^(\d+)(.*)$/);
+          if (m && Number(m[1]) > 0) {
+            el.textContent = `0${m[2]}`;
+            co.observe(el);
+          }
+        });
+      }
     </script>
   </body>
 </html>

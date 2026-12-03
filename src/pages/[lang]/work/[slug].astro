@@ -81,7 +81,7 @@ const ld = [
               <div class="cs-meta h-anim" style="--d:360ms">
                 {c.metric && (
                   <p class="metric">
-                    <span class="fig">{c.metric.value}</span> {c.metric.label[lang]}
+                    <span class="fig" data-count={c.metric.value}>{c.metric.value}</span> {c.metric.label[lang]}
                   </p>
                 )}
                 {c.url && (
@@ -115,6 +115,17 @@ const ld = [
               />
             </div>
           </div>
+        )
+      }
+
+      {
+        c.role && (
+          <section class="section cs-role">
+            <div class="wrap cs-grid">
+              <h2 class="h-sub" data-reveal>{t.work.role}</h2>
+              <p class="role-text" data-reveal style="--d:100ms">{c.role[lang]}</p>
+            </div>
+          </section>
         )
       }
 
@@ -236,6 +247,8 @@ const ld = [
   .shot img { width: 100%; height: auto; }
 
   .cs-grid { display: grid; gap: 2rem; }
+  .cs-role + .cs-built { padding-top: 0; }
+  .role-text { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--muted); max-width: 40rem; text-wrap: pretty; }
   .h-sub {
     font-weight: 300;
     font-size: clamp(1.7rem, 3.4vw, 2.6rem);
