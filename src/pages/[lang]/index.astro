@@ -42,25 +42,6 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
             {t.hero.loaded} <strong id="load-time"></strong>
           </p>
         </div>
-        <div class="loop" aria-hidden="true">
-          <svg viewBox="0 0 400 200" fill="none">
-            <defs>
-              <path id="inf" d="M200 100C240 40 340 40 340 100S240 160 200 100 60 40 60 100 160 160 200 100Z" />
-              <linearGradient id="dotg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#3b82f6" />
-                <stop offset="1" stop-color="#8b5cf6" />
-              </linearGradient>
-            </defs>
-            <use href="#inf" class="loop-base" />
-            <use href="#inf" class="loop-draw" pathLength="1" />
-            <circle class="loop-dot" r="5" fill="url(#dotg)">
-              <animateMotion dur="9s" repeatCount="indefinite" begin="2.2s" rotate="auto"><mpath href="#inf" /></animateMotion>
-            </circle>
-            <circle class="loop-dot two" r="3.5" fill="#818cf8">
-              <animateMotion dur="9s" repeatCount="indefinite" begin="6.7s"><mpath href="#inf" /></animateMotion>
-            </circle>
-          </svg>
-        </div>
       </div>
     </section>
 
@@ -410,36 +391,6 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
     border-radius: 50%;
     background: var(--grad);
     flex: none;
-  }
-
-  /* Hero loop: the "infinico" infinity draws itself once, then the brand dot keeps moving on it. */
-  .loop {
-    width: min(100%, 420px);
-    justify-self: center;
-    animation: loopIn 1.2s var(--ease) 700ms both;
-  }
-  @keyframes loopIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  .loop svg { width: 100%; height: auto; overflow: visible; }
-  .loop-base { stroke: var(--line-2); stroke-width: 1; }
-  .loop-draw {
-    stroke: var(--accent);
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: draw 2.4s var(--ease) 800ms forwards;
-  }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  .loop-dot { opacity: 0; animation: dotIn 0.6s ease 2.2s forwards; }
-  .loop-dot.two { animation-delay: 6.7s; }
-  @keyframes dotIn { to { opacity: 1; } }
-  @media (min-width: 1000px) {
-    .hero-in { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem; }
-    .loop { width: 100%; max-width: 520px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .loop-dot { display: none; }
-    .loop-draw { stroke-dashoffset: 0; animation: none; }
   }
 
   /* ---------- CLIENTS ---------- */
