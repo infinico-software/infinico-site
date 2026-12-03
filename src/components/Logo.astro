@@ -4,7 +4,7 @@ interface Props { size?: string; href?: string; label?: string }
 const { size = "1.45rem", href, label = "Infinico Software" } = Astro.props;
 const Tag = href ? "a" : "span";
 ---
-<Tag class="logo" href={href} aria-label={label} style={`--s:${size}`}>
+<Tag class="logo" href={href} role={href ? undefined : "img"} aria-label={label} style={`--s:${size}`}>
   <span aria-hidden="true">infinico<span class="dot">.</span></span>
 </Tag>
 <style>
