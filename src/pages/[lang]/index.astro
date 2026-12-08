@@ -38,7 +38,6 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
             <a class="btn btn-ghost" href="#work">{t.hero.cta2}</a>
           </div>
           <p class="loaded h-anim" style="--d:650ms" aria-live="polite">
-            <span class="sig" aria-hidden="true"></span>
             {t.hero.loaded} <strong id="load-time"></strong>
           </p>
         </div>
@@ -210,7 +209,7 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
               <article class="card prod" data-reveal style={`--d:${i * 90}ms`}>
                 <h3>
                   {p.logo && <span class="plogo" aria-hidden="true" set:html={p.logo} />}
-                  <span>{p.name}<span class="dot">.</span></span>
+                  <span>{p.name}</span>
                 </h3>
                 <p class="muted">{p.tagline[lang]}</p>
                 {p.url && (
@@ -383,14 +382,6 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
   }
   .hero-title .second {
     color: var(--accent);
-  }
-  /* Signature: the dot of the "infinico." wordmark. */
-  .sig {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--grad);
-    flex: none;
   }
 
   /* ---------- CLIENTS ---------- */
@@ -682,12 +673,6 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
   .prod h3 {
     font-size: 1.9rem;
     letter-spacing: -0.04em;
-  }
-  .dot {
-    background: var(--grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
   }
   @media (min-width: 700px) {
     .products { grid-template-columns: repeat(2, 1fr); }

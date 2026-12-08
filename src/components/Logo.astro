@@ -1,25 +1,33 @@
 ---
-// Wordmark: "infinico" in Poppins SemiBold + the accent dot.
+// Wordmark: "infinico" in Poppins SemiBold, with "software" set small underneath.
 interface Props { size?: string; href?: string; label?: string }
 const { size = "1.45rem", href, label = "Infinico Software" } = Astro.props;
 const Tag = href ? "a" : "span";
 ---
 <Tag class="logo" href={href} role={href ? undefined : "img"} aria-label={label} style={`--s:${size}`}>
-  <span aria-hidden="true">infinico<span class="dot">.</span></span>
+  <span class="name" aria-hidden="true">infinico</span>
+  <span class="sub" aria-hidden="true">software</span>
 </Tag>
 <style>
   .logo {
-    font-weight: 600;
-    font-size: var(--s);
-    letter-spacing: -0.045em;
-    line-height: 1;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.18em;
     color: #fff;
     white-space: nowrap;
+    font-size: var(--s);
+    line-height: 1;
   }
-  .dot {
-    background: var(--grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .name {
+    font-weight: 600;
+    letter-spacing: -0.045em;
+  }
+  .sub {
+    font-size: 0.42em;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    padding-left: 0.05em;
   }
 </style>
