@@ -9,6 +9,7 @@ import logoAscoma from "../assets/clients/ascoma.png";
 import logoBuscars from "../assets/clients/buscars.png";
 import logoDanone from "../assets/clients/danone.png";
 import logoOne from "../assets/clients/on-e.png";
+import logoRubrica from "../assets/clients/rubrica.png";
 
 type L<T = string> = Record<Lang, T>;
 
@@ -257,4 +258,5 @@ export const CLIENT_LOGOS: { name: string; src: ImageMetadata; h: number }[] = [
   { name: "BUSCARS", src: logoBuscars, h: 26 },
   { name: "Danone", src: logoDanone, h: 40 },
   { name: "on-e", src: logoOne, h: 28 },
+  { name: "Rúbrica", src: logoRubrica, h: 40 },
 ];
