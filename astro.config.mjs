@@ -9,10 +9,11 @@ for (const lang of ["en", "es"]) {
   old[`/${lang}/felipe`] = "/felipe/";
   old[`/${lang}/work`] = `/${lang}/#work`;
   old[`/${lang}/about`] = `/${lang}/#about`;
-  old[`/${lang}/contact`] = `/${lang}/#contact`;
-  old[`/${lang}/privacy`] = `/${lang}/`;
-  old[`/${lang}/terms`] = `/${lang}/`;
 }
+// /en/contact, /en/privacy and /en/terms are real pages now; only the old Spanish URLs redirect.
+old["/es/contact"] = "/es/contacto/";
+old["/es/privacy"] = "/es/privacidad/";
+old["/es/terms"] = "/es/terminos/";
 
 export default defineConfig({
   site: "https://infinicosoftware.com",

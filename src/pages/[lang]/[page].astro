@@ -1,0 +1,94 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { LANGS, COMPANY, LEGAL, PAGE_KEYS, PAGE_SLUGS, type Lang, type PageKey } from "../../data/site";
+import { PAGES, LABELS } from "../../data/legal-pages";
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) =>
+    PAGE_KEYS.map((key) => ({ params: { lang, page: PAGE_SLUGS[key][lang] }, props: { key } })),
+  );
+}
+
+interface Props { key: PageKey }
+const { key } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const base = `/${lang}/`;
+const c = PAGES[key][lang];
+const L = LABELS[lang];
+const altPaths = Object.fromEntries(LANGS.map((l) => [l, `/${PAGE_SLUGS[key][l]}/`])) as Record<Lang, string>;
+const mail = `mailto:${LEGAL.email}?subject=${encodeURIComponent(L.mailSubject)}`;
+---
+
+<Base lang={lang} title={c.title} description={c.description} altPaths={altPaths}>
+  <Header lang={lang} base={base} />
+
+  <main>
+    <article class="lg">
+      <div class="wrap lg-in">
+        <h1>{c.h1}</h1>
+        <p class="lead">{c.intro}</p>
+        {key !== "contact" && <p class="upd">{L.updated}: {L.date}</p>}
+
+        {
+          key === "contact" && (
+            <>
+              <dl class="facts">
+                <div><dt>{L.owner}</dt><dd>{LEGAL.name}</dd></div>
+                <div><dt>{L.rut}</dt><dd>{LEGAL.rut}</dd></div>
+                <div><dt>{L.address}</dt><dd>{LEGAL.address}</dd></div>
+                <div><dt>{L.phone}</dt><dd><a href={`tel:${LEGAL.phoneTel}`}>{LEGAL.phone}</a></dd></div>
+                <div><dt>{L.email}</dt><dd><a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a></dd></div>
+              </dl>
+              <div class="actions">
+                <a class="btn btn-primary" href={LEGAL.whatsappUrl} target="_blank" rel="noopener">
+                  {L.whatsapp} <span class="arrow">→</span>
+                </a>
+                <a class="btn btn-ghost" href={mail}>{L.writeEmail}</a>
+              </div>
+            </>
+          )
+        }
+
+        {
+          c.sections.map((s) => (
+            <section class="blk">
+              <h2>{s.h}</h2>
+              {s.p.map((t) => <p>{t}</p>)}
+            </section>
+          ))
+        }
+      </div>
+    </article>
+  </main>
+
+  <Footer lang={lang} base={base} />
+</Base>
+
+<style>
+  .lg { padding: calc(8rem + env(safe-area-inset-top)) 0 clamp(4rem, 9vw, 7rem); }
+  .lg-in { display: grid; gap: 1.4rem; max-width: 46rem; margin-inline: 0; }
+  .wrap.lg-in { margin-inline: auto; }
+  h1 {
+    font-weight: 300;
+    font-size: clamp(2.3rem, 5vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  .upd { font-size: 0.85rem; color: var(--dim); }
+  .blk { display: grid; gap: 0.7rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+  .blk h2 { font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; }
+  .blk p { color: var(--muted); text-wrap: pretty; overflow-wrap: anywhere; }
+  .facts { margin: 0.5rem 0 0; display: grid; gap: 0; }
+  .facts div { display: grid; gap: 0.2rem 2rem; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+  .facts div:last-child { border-bottom: 1px solid var(--line); }
+  .facts dt { font-size: 0.85rem; color: var(--dim); }
+  .facts dd { margin: 0; overflow-wrap: anywhere; }
+  .facts a:hover { color: #fff; text-decoration: underline; }
+  @media (min-width: 600px) { .facts div { grid-template-columns: 9rem 1fr; } }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.8rem; }
+  @media (max-width: 479px) { .actions .btn { width: 100%; } }
+</style>

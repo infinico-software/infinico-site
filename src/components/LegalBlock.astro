@@ -1,0 +1,20 @@
+---
+// Legal identity block (real static HTML, no JS). Used in the footer and on the "/" redirect page.
+import { LEGAL, type Lang } from "../data/site";
+import { UI } from "../i18n/ui";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const brandLine = `${UI[lang].footer.brandOf} ${LEGAL.name}`;
+---
+<address class="legal">
+  <span class="l1">{brandLine}</span>
+  <span>RUT {LEGAL.rut}</span>
+  <span>{LEGAL.address}</span>
+  <span>Tel. <a href={`tel:${LEGAL.phoneTel}`}>{LEGAL.phone}</a></span>
+  <span><a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a></span>
+</address>
+<style>
+  .legal { display: grid; gap: 0.15rem; font-style: normal; font-size: 0.78rem; line-height: 1.6; color: var(--dim, #7a818a); }
+  .legal .l1 { color: var(--muted, #9aa1aa); }
+  .legal a:hover { color: #fff; }
+</style>

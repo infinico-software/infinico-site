@@ -14,6 +14,26 @@ export const COMPANY = {
   linkedin: "",
 } as const;
 
+// Legal identity of the owner of the Infinico Software brand (shown in the footer and legal pages).
+export const LEGAL = {
+  name: "BERNHEIM BASILE MARTIN",
+  rut: "220982420010",
+  address: "Cap. Luis de Medina Torres 876, Montevideo 11300, Uruguay",
+  phone: "+598 99 260 028",
+  phoneTel: "+59899260028",
+  email: "martin@infinicosoftware.com",
+  whatsappUrl: "https://wa.me/59899260028",
+} as const;
+
+// Localized slugs of the legal/contact pages: /{lang}/{slug}/
+export const PAGE_KEYS = ["contact", "privacy", "terms"] as const;
+export type PageKey = (typeof PAGE_KEYS)[number];
+export const PAGE_SLUGS: Record<PageKey, Record<Lang, string>> = {
+  contact: { es: "contacto", en: "contact", de: "kontakt", pt: "contato" },
+  privacy: { es: "privacidad", en: "privacy", de: "datenschutz", pt: "privacidade" },
+  terms: { es: "terminos", en: "terms", de: "agb", pt: "termos" },
+};
+
 export interface Profile {
   slug: "martin" | "felipe";
   firstName: string;

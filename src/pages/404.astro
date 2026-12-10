@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Logo from "../components/Logo.astro";
+import Footer from "../components/Footer.astro";
 ---
 <Base lang="en" title="Page not found · Infinico Software" description="Page not found." alternates={false} noindex>
   <script is:inline>
@@ -13,9 +14,10 @@ import Logo from "../components/Logo.astro";
     <p>This page does not exist. Everything else loads instantly.</p>
     <a class="btn btn-primary" href="/">Go home</a>
   </main>
+  <Footer lang="en" base="/en/" />
 </Base>
 <style>
-  .nf { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 1.5rem; text-align: center; padding: 2rem; }
+  .nf { min-height: 70svh; display: grid; place-content: center; justify-items: center; gap: 1.5rem; text-align: center; padding: 2rem; }
   h1 { font-weight: 300; font-size: clamp(5rem, 20vw, 11rem); letter-spacing: -0.06em; line-height: 1; color: var(--text); }
   p { color: var(--muted); }
 </style>

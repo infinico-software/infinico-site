@@ -120,6 +120,10 @@ const en = {
   footer: {
     tagline: "Software we take care of.",
     rights: "All rights reserved.",
+    brandOf: "Infinico Software is a brand of",
+    contact: "Contact",
+    privacy: "Privacy policy",
+    terms: "Terms and conditions",
   },
 };
 
@@ -238,6 +242,10 @@ const es: Dict = {
   footer: {
     tagline: "Software del que nos hacemos cargo.",
     rights: "Todos los derechos reservados.",
+    brandOf: "Infinico Software es una marca de",
+    contact: "Contacto",
+    privacy: "Política de privacidad",
+    terms: "Términos y condiciones",
   },
 };
 
@@ -354,6 +362,10 @@ const de: Dict = {
   footer: {
     tagline: "Software, um die wir uns kümmern.",
     rights: "Alle Rechte vorbehalten.",
+    brandOf: "Infinico Software ist eine Marke von",
+    contact: "Kontakt",
+    privacy: "Datenschutzerklärung",
+    terms: "Allgemeine Geschäftsbedingungen",
   },
 };
 
@@ -470,6 +482,10 @@ const pt: Dict = {
   footer: {
     tagline: "Software do qual cuidamos.",
     rights: "Todos os direitos reservados.",
+    brandOf: "Infinico Software é uma marca de",
+    contact: "Contato",
+    privacy: "Política de privacidade",
+    terms: "Termos e condições",
   },
 };
 
